@@ -338,9 +338,9 @@ export const ARTIST_LORE_PROFILES = {
     ogImage: 'https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/social-preview.jpg',
     logoUrl: 'https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/band-logo.jpg',
     summary:
-      'Engineered inside a sound-dampened Albemarle County garage by the Miller, Brooks, and Pelletier family phalanx, Crimson Node is directed by non-verbal wheelchair-using producer Matt Miller from his custom Tactile Command Rig and fronted by a powerhouse rotating vocal lineup.',
+      'Engineered inside a sound-dampened Albemarle County garage by Courtney Evans and the Miller, Brooks, and Pelletier phalanx, Crimson Node is directed by non-verbal wheelchair-using producer Matt Miller from his custom Tactile Command Rig and fronted by a powerhouse rotating female vocal lineup.',
     whatKindOfMusic:
-      'High-octane stadium synth-prog, precision rhythm-section grooves ("Quality of Service", "The Flight Path"), and rotating four-part female lead vocals.',
+      'High-octane stadium synth-prog, precision rhythm-section grooves ("Quality of Service", "The Flight Path"), and rotating five-part female lead vocals.',
     // Array of band member / ensemble personnel objects rendered as cards on `/artists/<slug>`.
     members: [
       {
@@ -349,14 +349,14 @@ export const ARTIST_LORE_PROFILES = {
         notes: 'Functionally non-verbal wheelchair user who directs every mix, arrangement, and cue from his custom Vanguard LogicPad rig without speaking a single word.'
       },
       {
-        name: 'Emily Miller, Rachel Miller, Sarah Miller, Jessica Brooks, Chloe Brooks, & Shiloh Brooks',
+        name: 'Courtney Evans, Emily Miller, Rachel Miller, Sarah Miller, Jessica Brooks, Chloe Brooks, & Shiloh Brooks',
         role: 'The Rotating Vocal Phalanx & Multi-Instrumentalists',
-        notes: 'Rejecting a single frontperson, the women of the Albemarle compound trade stadium belts, punk grit, and soaring harmonies track by track.'
+        notes: 'Rejecting a single frontperson, Courtney and the women of the Albemarle Kids House trade stadium belts, melodic 80s pop leads, punk grit, and soaring harmonies track by track.'
       },
       {
-        name: 'Elise & Elodie Pelletier ("The Pelletier Twins") + Hailey & Heather Bouchard',
-        role: 'Dual Synthesizers, Harmonic Counterpoint & CCC Ensemble',
-        notes: 'Provide the locked stereo keyboard and rhythm foundation across the Albemarle sessions.'
+        name: 'Elise & Elodie Pelletier ("The Pelletier Twins")',
+        role: 'Guest Vocal Duet, 16-Bit & Analog Synthesizers ("The Clearance Protocol")',
+        notes: 'Trusted inner-circle best friends—only the second and third non-family members after Courtney Evans to earn full solo clearance in the Kids House sanctuary.'
       }
     ],
     // Array of canonical origin-story and history pillars rendered on `/artists/<slug>`.
@@ -366,12 +366,12 @@ export const ARTIST_LORE_PROFILES = {
         body: 'Crimson Node was never built for commercial industry approval—it was engineered inside a sound-dampened garage at "The Kids House" in Albemarle County, Virginia. At the center of the room sits Matt Miller in his manual wheelchair. Functionally non-verbal, Matt designed a color-coded Tactile Command Rig that routes stems, click tracks, and dynamic bus compression in real time, proving that communication and leadership transcend spoken speech.'
       },
       {
-        title: 'The Rotating Vocalist Architecture',
-        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—moving effortlessly from the arena-sized synth-prog of "The Flight Path" to the DevOps-inspired precision of "Quality of Service."'
+        title: 'The Rotating Vocalist Architecture & Courtney\'s Blessing on "Syntax Error"',
+        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Courtney, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—from the arena synth-prog of "The Flight Path" to the network-priority punk rush of "Quality of Service." Having earned her redemption at Senior Prom and moved into the Kids House with Matt, Courtney explicitly blessed keeping "The Illusion: Syntax Error" on the debut album as an honest, unfiltered snapshot of the May 1999 storm she outgrew.'
       },
       {
         title: 'Northwood, Piedmont & The Family Phalanx',
-        body: 'Behind the music stands a fierce narrative of educational advocacy and neurodivergent protection across Northwood and Piedmont—chronicled in the companion narrative archive at books.raggiesoft.com/crimson-node.'
+        body: 'Behind the music stands a fierce narrative of educational advocacy, redemption, and neurodivergent protection from Virginia Beach to Charlottesville—chronicled in the companion novel at books.raggiesoft.com/crimson-node.'
       }
     ]
   },
