@@ -366,8 +366,8 @@ export const ARTIST_LORE_PROFILES = {
         body: 'Crimson Node was never built for commercial industry approval—it was engineered inside a sound-dampened garage at "The Kids House" in Albemarle County, Virginia. At the center of the room sits Matt Miller in his manual wheelchair. Functionally non-verbal, Matt designed a color-coded Tactile Command Rig that routes stems, click tracks, and dynamic bus compression in real time, proving that communication and leadership transcend spoken speech.'
       },
       {
-        title: 'The Rotating Vocalist Architecture & Courtney\'s Blessing on "Syntax Error"',
-        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Courtney, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—from the arena synth-prog of "The Flight Path" to the network-priority punk rush of "Quality of Service." Having earned her redemption at Senior Prom and moved into the Kids House with Matt, Courtney explicitly blessed keeping "The Illusion: Syntax Error" on the debut album as an honest, unfiltered snapshot of the May 1999 storm she outgrew.'
+        title: 'The Rotating Vocalist Architecture & Courtney Singing "Syntax Error"',
+        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Courtney, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—from the arena synth-prog of "The Flight Path" to the network-priority punk rush of "Quality of Service." When the band first formed in the Kids House garage in August 1999, it was Courtney herself who pitched "The Illusion: Syntax Error" and insisted on singing lead vocals—preserving a raw, unflinching snapshot of their high school crash at the start of a multi-year album journey that could only be completed after both the Bouchard and Pelletier twins passed through Matt\'s life.'
       },
       {
         title: 'Northwood, Piedmont & The Family Phalanx',
