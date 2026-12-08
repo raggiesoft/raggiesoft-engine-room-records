@@ -367,7 +367,7 @@ export const ARTIST_LORE_PROFILES = {
       },
       {
         title: 'The Rotating Vocalist Architecture & Courtney Singing "Syntax Error"',
-        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Courtney, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—from the arena synth-prog of "The Flight Path" to the network-priority punk rush of "Quality of Service." When the band first formed in the Kids House garage in August 1999, it was Courtney herself who pitched "The Illusion: Syntax Error" and insisted on singing lead vocals—preserving a raw, unflinching snapshot of their high school crash at the start of a multi-year album journey that could only be completed after both the Bouchard and Pelletier twins passed through Matt\'s life.'
+        body: 'Rather than placing the pressure of frontperson duties on one singer, Emily, Jessica, Courtney, Rachel, and Shiloh rotate through the vocal booth based on the emotional telemetry of each song—from the arena synth-prog of "The Flight Path" to the network-priority punk rush of "Quality of Service." When the household retired their cover set over Winter Break in December 1999 to begin writing original music in the Kids House garage, it was Courtney herself who pitched "The Illusion: Syntax Error" alongside "The Flight Path" and insisted on singing lead vocals—preserving a raw, unflinching snapshot of their high school crash on their earliest homemade garage CD-R.'
       },
       {
         title: 'Northwood, Piedmont & The Family Phalanx',
