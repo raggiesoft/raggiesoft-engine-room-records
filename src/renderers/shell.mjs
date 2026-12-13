@@ -89,6 +89,12 @@ export function renderDocumentShell({
   // escape HTML special characters so quotes or ampersands cannot break meta tags.
   const safeTitle = escapeHtml(title.slice(0, 60));
   const safeDesc = escapeHtml(description.slice(0, 155));
+  const cleanOgPath = String(ogImage).split(/[?#]/)[0].toLowerCase();
+  const ogImageMime = cleanOgPath.endsWith('.png')
+    ? 'image/png'
+    : cleanOgPath.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/jpeg';
 
   // Error pages (`/404`) should NOT emit a canonical link pointing to `/404`.
   const isErrorPage = canonicalPath === '/404';
@@ -174,6 +180,8 @@ export function renderDocumentShell({
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDesc}" />
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
+    <meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />
+    <meta property="og:image:type" content="${ogImageMime}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${safeTitle}" />

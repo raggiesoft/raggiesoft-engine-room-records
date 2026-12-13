@@ -50,6 +50,15 @@ const {
   ogType = 'website'
 } = Astro.props;
 
+// Determine the OpenGraph MIME type (`image/png`, `image/webp`, or `image/jpeg`) from the banner URL extension
+// so Facebook, Discord, and LinkedIn know the image encoding before downloading the asset.
+const cleanOgImagePath = String(ogImage).split(/[?#]/)[0].toLowerCase();
+const ogImageMime = cleanOgImagePath.endsWith('.png')
+  ? 'image/png'
+  : cleanOgImagePath.endsWith('.webp')
+    ? 'image/webp'
+    : 'image/jpeg';
+
 // Combine the production domain with the page's path using a JS template literal
 // (`https://...${variable}`) to build the authoritative canonical URL for search engines.
 const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath}`;
@@ -98,6 +107,8 @@ const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath}`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content={ogImageMime} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={title} />
