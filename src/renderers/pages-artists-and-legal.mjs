@@ -103,7 +103,7 @@ export function renderArtistsIndexPage(catalog) {
       <span class="eyebrow">Engine Room Records • Roster Directory (ERR-001 – ERR-007)</span>
       <h1 id="roster-heading">Official Artist Roster &amp; Band Lore Directory</h1>
       <p class="lead">
-        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">The Listening Room</a> for full-track streaming, synchronized lyrics, and free <strong>CC BY-SA 4.0 128kbps MP3 downloads</strong>, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
+        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">The Listening Room</a> for High-Quality full-track streaming, synchronized lyrics, and free <strong>CC BY-SA 4.0 MP3 downloads</strong>, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
       </p>
     </section>
 
@@ -437,9 +437,9 @@ export function renderCommercialLicensingPage() {
       <div class="grid-2">
         <article class="card card-accent-emerald">
           <span class="badge" style="margin-bottom: 0.5rem;">Free / Open Culture Tier</span>
-          <h3>Creative Commons BY-SA 4.0 (128kbps Web Archives)</h3>
+          <h3>Creative Commons BY-SA 4.0 (Free Streaming &amp; Web Archives)</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            Every playable track and 128kbps MP3 album ZIP archive hosted on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a> is freely downloadable and shareable under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a> license with proper attribution to <strong>Michael P. Ragsdale / Engine Room Records</strong>.
+            Every playable track (in High Quality and Data Saver MP3) and MP3 album ZIP archive hosted on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a> is freely downloadable and shareable under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a> license with proper attribution to <strong>Michael P. Ragsdale / Engine Room Records</strong>.
           </p>
         </article>
         <article class="card card-accent-amber">
