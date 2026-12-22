@@ -107,7 +107,7 @@ export const ARTIST_LORE_PROFILES = {
       },
       {
         title: 'The 1992 "Friction" Emancipation & Birth of the Fortress',
-        body: 'After Ryan\'s December 1990 spinal cord injury, Apex executive Julian Vance attempted to coerce Ryan and Cassidy into a predatory, fabricated tabloid narrative ("The Fatal Assumption") during the October 14, 1992 Friction sessions. Holly O\'Connell intervened, won criminal and civil victories in 1994, reclaimed 100% of the band\'s masters, and founded Engine Room Records, LLC in-universe as an impenetrable artist sanctuary.'
+        body: 'After Ryan\'s December 1990 spinal cord injury, newly assigned Apex executive Julian Vance—chasing Sunset Boulevard rumors that pop star Cydele was working on an explicit project called Sanctuary, which the band knew nothing about—came up with the title Friction. When it was presented to the band, they thought Apex was finally letting them explore orbital shuttle re-entry, having no idea the label meant sexual friction until "Shot 12" on September 18, 1992—where Vance, unaware Ryan and Cassidy were siblings or that 15 Midwest radio program directors at Live in Chicago had witnessed Ryan\'s unauthorized sibling intro and threatened a Midwest airplay blacklist, detonated the contract. Holly O\'Connell intervened, reclaimed 100% of the band\'s masters, and founded Engine Room Records, LLC in-universe as an impenetrable artist sanctuary.'
       },
       {
         title: 'Dedicated Cosmic Portal (stardust.raggiesoft.com)',
