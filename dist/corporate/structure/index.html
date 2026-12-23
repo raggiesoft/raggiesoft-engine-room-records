@@ -246,7 +246,112 @@
 
     <div class="card wa-ported-card card border shadow-sm mb-5 w-100" style="--body-padding: 0; --header-padding: 0;">
         <div class="card-body overflow-auto bg-body-tertiary p-4">
-            <div class="alert alert-danger d-flex align-items-start gap-3 d-block" role="note"><i slot="icon" class="ph-duotone ph-warning"></i><strong>System Error:</strong> Unable to retrieve Corporate Structure data from Archives.</div>        </div>
+            
+<style>
+    .org-tree ul {
+        padding-top: 20px;
+        padding-left: 0;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+    .org-tree ul ul::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        border-left: 1px solid rgba(128, 128, 128, 0.45);
+        width: 0;
+        height: 20px;
+    }
+    .org-tree li {
+        float: left;
+        text-align: center;
+        list-style-type: none;
+        position: relative;
+        padding: 20px 6px 0 6px;
+    }
+    .org-tree li::before, .org-tree li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        border-top: 1px solid rgba(128, 128, 128, 0.45);
+        width: 50%;
+        height: 20px;
+    }
+    .org-tree li::after {
+        right: auto;
+        left: 50%;
+        border-left: 1px solid rgba(128, 128, 128, 0.45);
+    }
+    .org-tree li:only-child::after, .org-tree li:only-child::before {
+        display: none;
+    }
+    .org-tree li:only-child { padding-top: 0; }
+    .org-tree li:first-child::before, .org-tree li:last-child::after {
+        border: 0 none;
+    }
+    .org-tree li:last-child::before {
+        border-right: 1px solid rgba(128, 128, 128, 0.45);
+        border-radius: 0 5px 0 0;
+    }
+    .org-tree li:first-child::after {
+        border-radius: 5px 0 0 0;
+    }
+    .org-card {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        border: 1px solid var(--bs-border-color);
+        padding: 14px;
+        border-radius: 8px;
+        display: inline-block;
+        min-width: 185px;
+        max-width: 245px;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        border-top-width: 4px;
+        border-top-style: solid;
+        z-index: 10;
+        position: relative;
+        white-space: normal;
+    }
+    .org-card-title {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.6px;
+        margin-bottom: 4px;
+        display: block;
+        color: var(--bs-emphasis-color, inherit);
+    }
+    .org-card-role {
+        font-size: 0.74rem;
+        font-family: monospace;
+        color: var(--bs-secondary-color);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        a.org-card:hover, a.org-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+        }
+    }
+    .border-top-primary { border-top-color: #0d6efd; }
+    .border-top-warning { border-top-color: #ffc107; }
+    .border-top-danger { border-top-color: #dc3545; }
+    .border-top-success { border-top-color: #198754; }
+    .border-top-info { border-top-color: #0dcaf0; }
+    .border-top-secondary { border-top-color: #6c757d; }
+    .border-top-dark { border-top-color: #495057; }
+</style>
+<div class="overflow-auto py-3">
+    <div class="org-tree d-inline-block text-nowrap">
+        <ul><li><div class="org-card border-top-primary"><i class="ph-duotone ph-bank fs-4 mb-1 d-block text-primary" aria-hidden="true"></i><span class="org-card-title">The O&#x27;Connell Family Revocable Trust</span><span class="org-card-role d-block">The Grantors / Beneficial Owners</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2012 (2015 DE Restructure) | AUM: $2.4B+</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">Consolidated culmination of Holly O&#x27;Connell&#x27;s 18-year corporate diversification and ring-fencing strategy (1997 Hard Reset blueprint through the 2004–2015 post-Progress Street hiatus).</span></div><ul><li><a href="https://stardust.raggiesoft.com/story/2015-delaware-migration" class="org-card border-top-dark"><i class="ph-duotone ph-gavel fs-4 mb-1 d-block text-dark" aria-hidden="true"></i><span class="org-card-title">The O&#x27;Connell Family, LLC</span><span class="org-card-role d-block">Corporate Trustee &amp; Management Co.</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">The Governing Body (The 5 Members)</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">This entity holds no assets. It holds the Voting Power. It serves as the designated Manager for all subsidiaries below.</span></a></li><li><a href="https://engineroom.raggiesoft.com" class="org-card border-top-danger"><i class="ph-duotone ph-vinyl-record fs-4 mb-1 d-block text-danger" aria-hidden="true"></i><span class="org-card-title">Engine Room Records, LLC</span><span class="org-card-role d-block">IP Holding &amp; Master Archives</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 1992 (DE Migration: 2015)</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">Originally the sole operating company (1992–2004). Restructured after Progress Street to exclusively hold Masters and Licensing.</span></a></li><li><a href="https://engineroom.raggiesoft.com/artists" class="org-card border-top-danger"><i class="ph-duotone ph-user-focus fs-4 mb-1 d-block text-danger" aria-hidden="true"></i><span class="org-card-title">Artists First Management, LLC</span><span class="org-card-role d-block">Talent &amp; Touring Operations</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Spun Off: 2005 | Manager: The O&#x27;Connell Family, LLC</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">Operational firewall separating live touring contracts and roster payroll from the master catalog.</span></a><ul><li><a href="https://stardust.raggiesoft.com" class="org-card border-top-warning"><i class="ph-duotone ph-guitar fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">The Stardust Engine</span><span class="org-card-role d-block">Flagship Legacy Artist</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 1985 (Hiatus: 2004–2014)</span></a></li><li><a href="https://engineroom.raggiesoft.com/artists/fractured-prisms" class="org-card border-top-warning"><i class="ph-duotone ph-sketch-logo fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">Fractured Prisms</span><span class="org-card-role d-block">Artist</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Signed: 1998</span></a></li><li><a href="https://engineroom.raggiesoft.com/artists/the-paper-wall" class="org-card border-top-warning"><i class="ph-duotone ph-book-open fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">The Paper Wall</span><span class="org-card-role d-block">Artist (fka Mirage)</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Signed: 2000</span></a><ul><li><a href="https://engineroom.raggiesoft.com/artists/the-arctic-symphony-project" class="org-card border-top-info"><i class="ph-duotone ph-snowflake fs-4 mb-1 d-block text-info" aria-hidden="true"></i><span class="org-card-title">The Arctic Symphony Project</span><span class="org-card-role d-block">Holiday Symphonic Imprint (DBA)</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Rescued Catalog: 2007</span></a></li></ul></li><li><a href="https://engineroom.raggiesoft.com/artists/crimson-node" class="org-card border-top-warning"><i class="ph-duotone ph-waveform fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">Crimson Node</span><span class="org-card-role d-block">Artist</span></a></li><li><a href="https://books.raggiesoft.com/aethel-saga" class="org-card border-top-warning"><i class="ph-duotone ph-palette fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">Mana Canvas</span><span class="org-card-role d-block">Artist</span></a></li></ul></li><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets" class="org-card border-top-danger"><i class="ph-duotone ph-buildings fs-4 mb-1 d-block text-danger" aria-hidden="true"></i><span class="org-card-title">Stardust Properties, LLC</span><span class="org-card-role d-block">Real Estate &amp; Infrastructure Holding Co.</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2006 | Manager: The O&#x27;Connell Family, LLC</span></a><ul><li><a href="https://engineroom.raggiesoft.com/corporate/stardust-blacksburg" class="org-card border-top-warning"><i class="ph-duotone ph-house-line fs-4 mb-1 d-block text-warning" aria-hidden="true"></i><span class="org-card-title">Stardust Blacksburg, LLC</span><span class="org-card-role d-block">Residential Portfolio</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2007</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">DBA &#x27;The Ironwood Collective&#x27;. Subsidized, barrier-free housing for CPI students.</span></a></li><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets" class="org-card border-top-secondary"><i class="ph-duotone ph-castle-turret fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">Stardust Strategic Assets, LLC</span><span class="org-card-role d-block">Corporate Infrastructure &amp; Fleet</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2005</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">Holds private operational real estate (HQ, Residence, Vault) and the accessible touring fleet.</span></a><ul><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets/the-fortress" class="org-card border-top-secondary"><i class="ph-duotone ph-house fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">The Fortress</span><span class="org-card-role d-block">Private Residence (Progress Street)</span></a></li><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets/stardust-studios" class="org-card border-top-secondary"><i class="ph-duotone ph-warehouse fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">Stardust Studios</span><span class="org-card-role d-block">Global HQ (Est. 2013)</span></a></li><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets/the-vault" class="org-card border-top-secondary"><i class="ph-duotone ph-vault fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">The Vault</span><span class="org-card-role d-block">Subterranean Master Archive</span></a></li><li><a href="https://engineroom.raggiesoft.com/corporate/strategic-assets/the-iron-horse" class="org-card border-top-secondary"><i class="ph-duotone ph-bus fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">The Iron Horse &amp; Fleet Archive</span><span class="org-card-role d-block">Heavy Touring &amp; Shuttle Fleet</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Sainte-Claire 45H3 &amp; Prairie RLFD30</span></a></li></ul></li><li><a href="https://engineroom.raggiesoft.com/corporate/pacific-rim" class="org-card border-top-primary"><i class="ph-duotone ph-building fs-4 mb-1 d-block text-primary" aria-hidden="true"></i><span class="org-card-title">Pacific Rim Properties, LLC</span><span class="org-card-role d-block">Commercial Portfolio</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2009 (Century City, CA)</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">Class-A commercial office towers including Avenue of the Stars.</span></a></li></ul></li><li><a href="https://engineroom.raggiesoft.com/jessica-miller-center" class="org-card border-top-success"><i class="ph-duotone ph-hand-heart fs-4 mb-1 d-block text-success" aria-hidden="true"></i><span class="org-card-title">Jessica Miller Center, LLC</span><span class="org-card-role d-block">Philanthropy &amp; Sensory Sanctuary</span></a></li><li><a href="https://engineroom.raggiesoft.com/corporate/aethelgard" class="org-card border-top-secondary"><i class="ph-duotone ph-gavel fs-4 mb-1 d-block text-secondary" aria-hidden="true"></i><span class="org-card-title">Aethelgard Holdings, LLC</span><span class="org-card-role d-block">Strategic Acquisitions &amp; Legal Enforcement</span><span class="badge bg-secondary bg-opacity-25 text-body-secondary font-monospace mt-2 d-inline-block" style="font-size:0.68rem;white-space:normal;">Est. 2014 // Purpose: Asset Protection</span><span class="d-block small text-body-secondary mt-2" style="font-size:0.74rem;line-height:1.35;">The &#x27;Iron Hand.&#x27; Managing high-stakes litigation and acquiring distressed assets that threaten the ecosystem.</span></a></li></ul></li></ul>
+    </div>
+</div>
+        </div>
         <div class="card-footer bg-body-secondary text-center p-3">
             <small class="text-body-secondary fst-italic">
                 <i class="ph-duotone ph-lock me-2"></i>CONFIDENTIAL (AS OF AUGUST 2015 DELAWARE MIGRATION): Click any highlighted entity node above to inspect its dossier.
@@ -266,7 +371,7 @@
                         <div class="col-md-10">
                             <h4 class="text-white text-uppercase fw-bold mb-2">The 1996 Catalyst, The 1997 <em>Hard Reset</em> Blueprint &amp; The 2004 Pivot</h4>
                             <p class="text-white-50 mb-0">
-                                The sophisticated structure above did not appear overnight—it is the result of an <strong>18-year institutional buildout (1997&ndash;2015)</strong>. Its capital originated in Daleville, VA with <strong>The "American Dream" Jackpot of 1996 ($2.04 Billion)</strong>, when Cassidy O'Connell handed the winning ticket to her younger sister Holly.
+                                The sophisticated structure above did not appear overnight—it is the result of an <strong>18-year institutional buildout (1997&ndash;2015)</strong>. Its capital originated on April 27, 1996 off Interstate 81 Exit 150 in Daleville, VA with <strong>The "American Dream" Jackpot of 1996 ($2.04 Billion sole winner nationwide; $980.412M net post-tax lump sum)</strong>—when Cassidy O'Connell liked the symmetric <code>03–09–18–27–36 + Dream Ball 12</code> pattern on a $2 Quick Pick and handed the ticket to her younger sister Holly (<a href="https://stardust.raggiesoft.com/story/american-dream-1996" class="text-success fw-bold">Read Full Daleville Dossier</a>).
                             </p>
                             <p class="text-white-50 mt-3 mb-0">
                                 During <strong>1997's <em>Hard Reset</em></strong> campaign (and the bruising retail distribution battle of the <em>"$13.99 War"</em>), CEO <a href="https://stardust.raggiesoft.com/band/holly-oconnell" class="text-info fw-bold">Holly O'Connell</a> realized a critical legal truth: the band's liquid capital, touring liabilities, and master recordings needed to be ruthlessly <strong>siloed and diversified</strong> so no single lawsuit could ever pierce the family's wealth. After spending 1997&ndash;2003 preserving capital in U.S. Treasury ladders while the band completed its active studio run, Holly used the band's <strong>2004&ndash;2014 Burnout Hiatus</strong> (following 2004's <a href="https://music.raggiesoft.com/the-stardust-engine/2004-progress-street" class="text-warning fw-bold">Progress Street</a>) to methodically unbundle <strong>Engine Room Records, LLC</strong> into an impenetrable $2.4B+ web of specialized entities.
