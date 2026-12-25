@@ -76,27 +76,27 @@ export const ARTIST_LORE_PROFILES = {
       {
         name: 'Ryan O\'Connell',
         role: 'Co-Lead Vocals, Lead Electric Guitar & Lyricist',
-        notes: 'T10 paraplegic wheelchair user following the December 1990 I-81 black-ice crash; Cassidy\'s brother and safe person.'
+        notes: 'T10 paraplegic manual wheelchair user (unable to drive post-December 1990 I-81 crash); Cassidy\'s brother and safe person.'
       },
       {
         name: 'Cassidy O\'Connell',
         role: 'Co-Lead Vocals, Analog Synthesizers, Piano & Chief Audio Architect',
-        notes: 'Pioneer of The Cosmic Tidal Lock Sound™ and composer of the 15-minute magnum opus "Escape Velocity (Ad Astra)."'
+        notes: 'Pioneer of The Cosmic Tidal Lock Sound™ and composer of "Escape Velocity (Ad Astra)"; living with cerebral palsy and autism (never medically cleared to drive).'
       },
       {
         name: 'Holly O\'Connell, J.D., CFA',
         role: 'Manager, CEO (Engine Room Records, LLC) & Legal Architect',
-        notes: 'Architect of the 1992 Friction walkout, the 1994 Apex settlement, and the $2.4B O\'Connell Family Revocable Trust; Class A CDL co-driver.'
+        notes: 'Architect of the 1992 Friction walkout and the $2.4B O\'Connell Family Revocable Trust; Class A CDL co-driver & certified heavy-vehicle mechanic.'
       },
       {
         name: 'Evan Wright',
         role: 'Bass Guitar, Fretless Bass, Sub-Bass Synth Pedals & Systems',
-        notes: 'Identical twin maternal cousin; joined Ryan and Cassidy at CPI in 1986; Class A CDL co-driver.'
+        notes: 'Identical twin maternal cousin; joined Ryan and Cassidy at CPI in 1986; Class A CDL co-driver & certified heavy-vehicle/hydraulic-lift mechanic.'
       },
       {
         name: 'Tyler Wright',
         role: 'Acoustic/Electronic Drums, Percussion & Fleet Logistics',
-        notes: 'Identical twin maternal cousin; joined Ryan and Cassidy at CPI in 1986; Class A CDL lead driver of The Iron Horse & RLFD30.'
+        notes: 'Identical twin maternal cousin; joined Ryan and Cassidy at CPI in 1986; Class A CDL lead driver & certified heavy-diesel/motorcoach mechanic.'
       }
     ],
     // Array of canonical origin-story and history pillars rendered on `/artists/<slug>`.
