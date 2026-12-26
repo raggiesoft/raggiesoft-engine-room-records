@@ -11740,6 +11740,26 @@
     "status": "Released"
   },
   {
+    "err_id": "ERR-001-2016-111",
+    "isrc": "",
+    "albumUPC": "",
+    "trackTitle": "The Flight Path (feat. Crimson Node)",
+    "trackVersion": "Live at the Crucible",
+    "taggedTitle": "The Flight Path (feat. Crimson Node) (Live at the Crucible)",
+    "albumTitle": "Live at the Crucible: Operation Anvil",
+    "albumProductionType": "LiveAlbum",
+    "artistPersona": "The Stardust Engine",
+    "artistSlug": "the-stardust-engine",
+    "albumSlug": "2016-live-at-the-crucible-operation-anvil",
+    "trackSlug": "1-11-the-flight-path",
+    "legalOwner": "Michael P. Ragsdale / RaggieSoft",
+    "distributor": "Engine Room Records",
+    "aiClearance": "Cleared - Suno Commercial Premium License",
+    "vocalType": "Synthetic / Non-Cloned",
+    "realReleaseDate": "2026-12-26",
+    "status": "Pending DSP"
+  },
+  {
     "err_id": "ERR-001-2016-101",
     "isrc": "",
     "albumUPC": "",
@@ -13618,6 +13638,26 @@
     "vocalType": "Synthetic / Non-Cloned",
     "realReleaseDate": "2026-10-28",
     "status": "Released"
+  },
+  {
+    "err_id": "ERR-001-2016-511",
+    "isrc": "",
+    "albumUPC": "",
+    "trackTitle": "The Flight Path (feat. Crimson Node)",
+    "trackVersion": "Live at the Crucible",
+    "taggedTitle": "The Flight Path (feat. Crimson Node) (Live at the Crucible)",
+    "albumTitle": "Live at the Crucible",
+    "albumProductionType": "LiveAlbum",
+    "artistPersona": "The Stardust Engine",
+    "artistSlug": "the-stardust-engine",
+    "albumSlug": "2016-live-at-the-crucible",
+    "trackSlug": "5-11-the-flight-path",
+    "legalOwner": "Michael P. Ragsdale / RaggieSoft",
+    "distributor": "Engine Room Records",
+    "aiClearance": "Cleared - Suno Commercial Premium License",
+    "vocalType": "Synthetic / Non-Cloned",
+    "realReleaseDate": "2026-10-28",
+    "status": "Pending DSP"
   },
   {
     "err_id": "ERR-001-2016-101",
