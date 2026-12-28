@@ -1,19 +1,10 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en-US" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var storedScheme = localStorage.getItem('color-scheme');
-        document.querySelector('meta[name="color-scheme"]').content = storedScheme ?? 'light dark';
-        var resolvedBsTheme = (storedScheme === 'light' || storedScheme === 'dark')
-          ? storedScheme
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-bs-theme', resolvedBsTheme);
-      } catch (e) {}
-    </script>
+    <script src="/assets/err-head.js?v=20261227a"></script>
     <title>Elise &amp; Elodie Pelletier | Crimson Node</title>
     <meta name="description" content="French-Canadian identical twin sisters Elise and Elodie Pelletier—Clearances #2 and #3 in the Albemarle County Kids House sanctuary and guest vocalists on " />
     <link rel="canonical" href="https://engineroom.raggiesoft.com/artists/crimson-node/characters/family/the-pelletier-twins" />
@@ -35,7 +26,7 @@
     <meta name="twitter:description" content="French-Canadian identical twin sisters Elise and Elodie Pelletier—Clearances #2 and #3 in the Albemarle County Kids House sanctuary and guest vocalists on " />
     <meta name="twitter:image" content="https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg" />
     <meta name="twitter:image:alt" content="Elise &amp; Elodie Pelletier | Crimson Node" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://engineroom.raggiesoft.com/#organization","name":"Engine Room Records","url":"https://engineroom.raggiesoft.com","logo":"https://assets.raggiesoft.com/engine-room-records/images/logos/engine-room-records-logo.png","description":"Independent open-culture record label and audio engineering archive founded by Michael P. Ragsdale (US ISRC Prefix: QTAHP). All master recordings released under CC BY-SA 4.0.","founder":{"@type":"Person","@id":"https://michaelpragsdale.com/#michael-ragsdale","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"parentOrganization":{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},"sameAs":["https://engineroom.raggiesoft.com","https://engineroom-records.com","https://store.raggiesoft.com","https://github.com/raggiesoft"]},{"@type":"WebSite","@id":"https://engineroom.raggiesoft.com/#website","url":"https://engineroom.raggiesoft.com","name":"Engine Room Records","publisher":{"@id":"https://engineroom.raggiesoft.com/#organization"}},{"@type":"WebPage","@id":"https://engineroom.raggiesoft.com/artists/crimson-node/characters/family/the-pelletier-twins#webpage","url":"https://engineroom.raggiesoft.com/artists/crimson-node/characters/family/the-pelletier-twins","name":"Elise & Elodie Pelletier | Crimson Node","description":"French-Canadian identical twin sisters Elise and Elodie Pelletier—Clearances #2 and #3 in the Albemarle County Kids House sanctuary and guest vocalists on The Clearance Protocol.","isPartOf":{"@id":"https://engineroom.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://engineroom.raggiesoft.com/#organization","name":"Engine Room Records","url":"https://engineroom.raggiesoft.com","logo":"https://assets.raggiesoft.com/engine-room-records/images/logos/engine-room-records-logo.png","description":"Independent open-culture record label and audio engineering archive founded by Michael P. Ragsdale (US ISRC Prefix: QTAHP). All master recordings released under CC BY-SA 4.0.","founder":{"@type":"Person","@id":"https://michaelpragsdale.com/#michael-ragsdale","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"parentOrganization":{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},"sameAs":["https://engineroom.raggiesoft.com","https://engineroom-records.com","https://store.raggiesoft.com","https://github.com/raggiesoft"]},{"@type":"WebSite","@id":"https://engineroom.raggiesoft.com/#website","url":"https://engineroom.raggiesoft.com","name":"Engine Room Records","publisher":{"@id":"https://engineroom.raggiesoft.com/#organization"}},{"@type":"WebPage","@id":"https://engineroom.raggiesoft.com/artists/crimson-node/characters/family/the-pelletier-twins#webpage","url":"https://engineroom.raggiesoft.com/artists/crimson-node/characters/family/the-pelletier-twins","name":"Elise \u0026 Elodie Pelletier | Crimson Node","description":"French-Canadian identical twin sisters Elise and Elodie Pelletier—Clearances #2 and #3 in the Albemarle County Kids House sanctuary and guest vocalists on The Clearance Protocol.","isPartOf":{"@id":"https://engineroom.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
     <link rel="icon" type="image/png" href="https://assets.raggiesoft.com/engine-room-records/images/logos/engine-room-records-logo.png" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" href="https://assets.raggiesoft.com/engine-room-records/images/logos/engine-room-records-logo-white.png" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,47 +35,10 @@
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/fonts/phosphor/phosphor.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-logo.css" />
-    <link rel="stylesheet" href="/assets/err-main.css?v=20261017m" />
+    <link rel="stylesheet" href="/assets/err-main.css?v=20261227a" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214b" />
-    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
+    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6 — configured externally in /assets/err-head.js for strict zero-'unsafe-inline' CSP) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      (function () {
-        var cfg = {};
-        var socialEvt = null;
-        try {
-          var u = new URL(window.location.href);
-          var sp = u.searchParams;
-          var ref = (document.referrer || '').toLowerCase();
-          var fbSrc = ref.indexOf('instagram.com') !== -1 ? 'instagram' : (ref.indexOf('threads.net') !== -1 ? 'threads' : 'facebook');
-          var clickMap = [['fbclid', fbSrc, 'social'], ['mibextid', 'facebook', 'social'], ['sfnsn', 'facebook', 'social'], ['fb_source', 'facebook', 'social'], ['fb_ref', 'facebook', 'social'], ['igshid', 'instagram', 'social'], ['igsh', 'instagram', 'social'], ['ttclid', 'tiktok', 'social'], ['li_fat_id', 'linkedin', 'social'], ['twclid', 'x', 'social'], ['rdt_cid', 'reddit', 'social'], ['msclkid', 'bing', 'cpc']];
-          for (var i = 0; i < clickMap.length; i++) {
-            if (sp.has(clickMap[i][0])) {
-              if (!sp.has('utm_source')) cfg.campaign_source = clickMap[i][1];
-              if (!sp.has('utm_medium')) cfg.campaign_medium = clickMap[i][2];
-              if (!sp.has('utm_campaign')) cfg.campaign_name = clickMap[i][1] + '_share';
-              socialEvt = { social_network: clickMap[i][1], click_id_param: clickMap[i][0], landing_path: u.pathname || '/' };
-              break;
-            }
-          }
-          var noiseKeys = ['fbclid', 'mibextid', 'sfnsn', 'fb_action_ids', 'fb_action_types', 'fb_source', 'fb_ref', 'igshid', 'igsh', 'ttclid', 'li_fat_id', 'twclid', 'rdt_cid', 'msclkid'];
-          var stripped = false;
-          for (var j = 0; j < noiseKeys.length; j++) { if (sp.has(noiseKeys[j])) { sp.delete(noiseKeys[j]); stripped = true; } }
-          if (stripped) {
-            var cleanQuery = sp.toString();
-            var cleanRel = u.pathname + (cleanQuery ? '?' + cleanQuery : '') + u.hash;
-            cfg.page_location = u.origin + cleanRel;
-            var cleanBar = function () { try { if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(window.history.state, '', cleanRel); } catch (e2) {} };
-            if (document.readyState === 'complete') cleanBar(); else window.addEventListener('load', cleanBar, { once: true });
-          }
-        } catch (e) {}
-        gtag('config', 'G-P9RG9JVYB6', cfg);
-        if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
-      })();
-    </script>
   </head>
   <body>
     <a href="#content" class="skip-link">Skip to main content</a>
@@ -338,7 +292,7 @@
       </div>
     </footer>
 
-    <script src="/assets/err-client.js?v=20261017e" defer></script>
+    <script src="/assets/err-client.js?v=20261227a" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261216a" defer></script>
   </body>
 </html>

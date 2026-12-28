@@ -8,7 +8,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/build.mjs --watch",
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && node scripts/verify-dsp-security.mjs",
+    "test": "node scripts/verify-dsp-security.mjs",
     "preview": "node scripts/build.mjs --serve"
   },
   "dependencies": {

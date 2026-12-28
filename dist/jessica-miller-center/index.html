@@ -1,19 +1,10 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en-US" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var storedScheme = localStorage.getItem('color-scheme');
-        document.querySelector('meta[name="color-scheme"]').content = storedScheme ?? 'light dark';
-        var resolvedBsTheme = (storedScheme === 'light' || storedScheme === 'dark')
-          ? storedScheme
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-bs-theme', resolvedBsTheme);
-      } catch (e) {}
-    </script>
+    <script src="/assets/err-head.js?v=20261227a"></script>
     <title>The Jessica Miller Center (Stardust West) | Engine Room Reco</title>
     <meta name="description" content="The West Coast headquarters of Engine Room Records. Formerly the Omni-Global Media Tower, now a sanctuary for artists." />
     <link rel="canonical" href="https://engineroom.raggiesoft.com/jessica-miller-center" />
@@ -44,47 +35,10 @@
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/fonts/phosphor/phosphor.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-logo.css" />
-    <link rel="stylesheet" href="/assets/err-main.css?v=20261017m" />
+    <link rel="stylesheet" href="/assets/err-main.css?v=20261227a" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214b" />
-    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
+    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6 — configured externally in /assets/err-head.js for strict zero-'unsafe-inline' CSP) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      (function () {
-        var cfg = {};
-        var socialEvt = null;
-        try {
-          var u = new URL(window.location.href);
-          var sp = u.searchParams;
-          var ref = (document.referrer || '').toLowerCase();
-          var fbSrc = ref.indexOf('instagram.com') !== -1 ? 'instagram' : (ref.indexOf('threads.net') !== -1 ? 'threads' : 'facebook');
-          var clickMap = [['fbclid', fbSrc, 'social'], ['mibextid', 'facebook', 'social'], ['sfnsn', 'facebook', 'social'], ['fb_source', 'facebook', 'social'], ['fb_ref', 'facebook', 'social'], ['igshid', 'instagram', 'social'], ['igsh', 'instagram', 'social'], ['ttclid', 'tiktok', 'social'], ['li_fat_id', 'linkedin', 'social'], ['twclid', 'x', 'social'], ['rdt_cid', 'reddit', 'social'], ['msclkid', 'bing', 'cpc']];
-          for (var i = 0; i < clickMap.length; i++) {
-            if (sp.has(clickMap[i][0])) {
-              if (!sp.has('utm_source')) cfg.campaign_source = clickMap[i][1];
-              if (!sp.has('utm_medium')) cfg.campaign_medium = clickMap[i][2];
-              if (!sp.has('utm_campaign')) cfg.campaign_name = clickMap[i][1] + '_share';
-              socialEvt = { social_network: clickMap[i][1], click_id_param: clickMap[i][0], landing_path: u.pathname || '/' };
-              break;
-            }
-          }
-          var noiseKeys = ['fbclid', 'mibextid', 'sfnsn', 'fb_action_ids', 'fb_action_types', 'fb_source', 'fb_ref', 'igshid', 'igsh', 'ttclid', 'li_fat_id', 'twclid', 'rdt_cid', 'msclkid'];
-          var stripped = false;
-          for (var j = 0; j < noiseKeys.length; j++) { if (sp.has(noiseKeys[j])) { sp.delete(noiseKeys[j]); stripped = true; } }
-          if (stripped) {
-            var cleanQuery = sp.toString();
-            var cleanRel = u.pathname + (cleanQuery ? '?' + cleanQuery : '') + u.hash;
-            cfg.page_location = u.origin + cleanRel;
-            var cleanBar = function () { try { if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(window.history.state, '', cleanRel); } catch (e2) {} };
-            if (document.readyState === 'complete') cleanBar(); else window.addEventListener('load', cleanBar, { once: true });
-          }
-        } catch (e) {}
-        gtag('config', 'G-P9RG9JVYB6', cfg);
-        if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
-      })();
-    </script>
   </head>
   <body>
     <a href="#content" class="skip-link">Skip to main content</a>
@@ -433,107 +387,6 @@
         </div>
     </div>
 </div>
-
-<script>
-    /**
-     * Building Telemetry Simulation
-     * Adjusts the UI based on Pacific Standard Time to simulate 
-     * the Jessica Miller Center's automated environmental controls.
-     */
-    document.addEventListener("DOMContentLoaded", function() {
-        
-        // 1. Get Current Time in Los Angeles (PST/PDT)
-        // We use IANA timezone 'America/Los_Angeles' to handle DST automatically
-        const laString = new Date().toLocaleString("en-US", {timeZone: "America/Los_Angeles"});
-        const laTime = new Date(laString);
-        const hour = laTime.getHours();
-
-        // Elements
-        const lightingBadge = document.getElementById('lighting-badge');
-        const lightingBar = document.getElementById('lighting-progress');
-        const noiseBadge = document.getElementById('noise-badge');
-        const noiseBar = document.getElementById('noise-progress');
-        const quietText = document.getElementById('quiet-hour-text');
-
-        // State Defaults
-        let lightK = "4500K";
-        let lightLabel = "(Daylight)";
-        let lightPct = 70;
-        let noiseDB = "32dB";
-        let noiseLabel = "(Library)";
-        let noisePct = 20;
-        let alertMsg = 'Next "Quiet Hour" begins at <strong>2:00 PM PST</strong>.';
-
-        // 2. Determine State based on LA Hour (0-23)
-        if (hour >= 20 || hour < 6) {
-            // NIGHT MODE (8PM - 6AM)
-            lightK = "2200K";
-            lightLabel = "(Amber/Night)";
-            lightPct = 20;
-            noiseDB = "25dB";
-            noiseLabel = "(Silent)";
-            noisePct = 5;
-            alertMsg = 'Building in <strong>Night Mode</strong>. Badge access required.';
-        } 
-        else if (hour >= 6 && hour < 9) {
-            // MORNING RAMP-UP (6AM - 9AM)
-            lightK = "3500K";
-            lightLabel = "(Warm White)";
-            lightPct = 50;
-            noiseDB = "45dB";
-            noiseLabel = "(Arrivals)";
-            noisePct = 40;
-            alertMsg = 'Next "Quiet Hour" begins at <strong>2:00 PM PST</strong>.';
-        }
-        else if (hour >= 12 && hour < 14) {
-            // LUNCH / SOCIAL (12PM - 2PM)
-            lightK = "5000K";
-            lightLabel = "(Bright)";
-            lightPct = 80;
-            noiseDB = "50dB";
-            noiseLabel = "(Social)";
-            noisePct = 55;
-            alertMsg = 'Quiet Hours are suspended until <strong>2:00 PM PST</strong>.';
-        }
-        else if (hour >= 17 && hour < 20) {
-            // EVENING WIND-DOWN (5PM - 8PM)
-            lightK = "3000K";
-            lightLabel = "(Warm)";
-            lightPct = 40;
-            noiseDB = "35dB";
-            noiseLabel = "(Library)";
-            noisePct = 25;
-            alertMsg = 'Building entering <strong>Evening Mode</strong>.';
-        }
-        else {
-            // STANDARD WORK DAY (9AM-12PM, 2PM-5PM)
-            lightK = "4500K";
-            lightLabel = "(Daylight)";
-            lightPct = 70;
-            noiseDB = "38dB";
-            noiseLabel = "(Focus)";
-            noisePct = 30;
-            
-            if (hour >= 14) {
-                 alertMsg = 'Current Status: <strong>Quiet Hour (Active)</strong>';
-            } else {
-                 alertMsg = 'Next "Quiet Hour" begins at <strong>2:00 PM PST</strong>.';
-            }
-        }
-
-        // 3. Apply Updates
-        lightingBadge.innerText = `${lightK} ${lightLabel}`;
-        lightingBar.style.width = `${lightPct}%`;
-        
-        noiseBadge.innerText = `${noiseDB} ${noiseLabel}`;
-        noiseBar.style.width = `${noisePct}%`;
-        
-        quietText.innerHTML = alertMsg;
-
-        // Log for debugging
-        console.log(`JMC Telemetry: Local LA Time is ${hour}:00. Mode Updated.`);
-    });
-</script>
     </main>
 
     <footer class="site-footer" role="contentinfo">
@@ -589,7 +442,7 @@
       </div>
     </footer>
 
-    <script src="/assets/err-client.js?v=20261017e" defer></script>
+    <script src="/assets/err-client.js?v=20261227a" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261216a" defer></script>
   </body>
 </html>

@@ -33,7 +33,7 @@
  * ============================================================================
  */
 
-import { escapeHtml, renderDocumentShell } from './shell.mjs';
+import { escapeHtml, renderDocumentShell, serializeSafeJsonForScript } from './shell.mjs';
 import { ARTIST_LORE_PROFILES } from '../data/artistLore.mjs';
 import { buildArtistStats } from './pages-core.mjs';
 
@@ -469,11 +469,53 @@ export function renderCommercialLicensingPage() {
  * @param {any} masterCatalog
  * @returns {string}
  */
-export function renderDspVerificationPage(masterCatalog) {
+export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug = '') {
   // Defensive normalization: ensure `flatTracks` is always an Array before iterating.
-  const flatTracks = Array.isArray(masterCatalog) ? masterCatalog : [];
+  const allTracks = Array.isArray(masterCatalog) ? masterCatalog : [];
+
+  // Authoritative 8-artist roster dictionary (build-time source of truth).
+  const REGISTERED_ROSTER_NAMES = {
+    'the-stardust-engine': 'The Stardust Engine',
+    'fractured-prisms': 'Fractured Prisms',
+    'the-paper-wall': 'The Paper Wall',
+    'the-arctic-symphony-project': 'The Arctic Symphony Project',
+    'crimson-node': 'Crimson Node',
+    'mana-canvas': 'Mana Canvas',
+    'the-hoshizora-ensemble': 'The Hoshizora Ensemble',
+    'firelight': 'Firelight'
+  };
+
+  // Optional server-authoritative static per-artist mode (`/dsp-verification/<artistSlug>`):
+  // If `preselectedArtistSlug` is a registered roster key, pre-render the Artist Direct
+  // Claim Callout and pre-filter rows right in static HTML at compile time (zero JS required!).
+  const staticArtistName = preselectedArtistSlug ? REGISTERED_ROSTER_NAMES[preselectedArtistSlug] || '' : '';
+  const flatTracks = staticArtistName
+    ? allTracks.filter((t) => String(t.artistSlug || '') === preselectedArtistSlug)
+    : allTracks;
   let rowsHtml = '';
-  let totalTracks = flatTracks.length;
+  let totalTracks = allTracks.length;
+  let shownTracks = flatTracks.length;
+
+  // Serialize an authoritative, script-safe JSON registry snapshot of `master-catalog.json`
+  // embedded in `<script id="err-dsp-trusted-registry" type="application/json">` so
+  // `err-client.js` resolves `?artist=`, `?album=`, and `?track=` exclusively against
+  // build-time catalog data (never trusting URL text, storage, or mutable DOM attributes).
+  const trustedRegistryPayload = serializeSafeJsonForScript(
+    allTracks.map((item) => ({
+      artistSlug: String(item.artistSlug || ''),
+      artistName: REGISTERED_ROSTER_NAMES[String(item.artistSlug || '')] || String(item.artistPersona || ''),
+      albumSlug: String(item.albumSlug || ''),
+      albumTitle: String(item.albumTitle || ''),
+      trackSlug: String(item.trackSlug || ''),
+      trackTitle: String(item.trackTitle || ''),
+      errId: String(item.err_id || 'ERR'),
+      isrc: String(item.isrc || 'Pending'),
+      upc: String(item.albumUPC || 'N/A'),
+      distributor: String(item.distributor || 'DistroKid'),
+      clearance: String(item.aiClearance || 'Suno Commercial Pro Plan'),
+      releaseDate: String(item.realReleaseDate || '')
+    }))
+  );
 
   /**
    * Converts a `master-catalog.json` `trackSlug` (e.g. `1-01-the-hollow-square.mp3`)
@@ -535,7 +577,7 @@ export function renderDspVerificationPage(masterCatalog) {
           <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 0.2rem;">${escapeHtml(item.aiClearance || 'Suno Commercial Pro')}</div>
         </td>
         <td class="no-print" style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
-          <a href="${escapeHtml(listeningRoomUrl)}" class="btn" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;">🎧 Audio ↗</a>
+          <a href="${escapeHtml(listeningRoomUrl)}" class="btn" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;" target="_blank" rel="noopener noreferrer">🎧 Audio ↗</a>
           <a href="${escapeHtml(affidavitUrl)}" class="btn" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;">📄 Affidavit</a>
         </td>
       </tr>`;
@@ -549,13 +591,13 @@ export function renderDspVerificationPage(masterCatalog) {
         Official verification portal for Digital Service Providers and our Sole Authorized Distributor (<strong>DistroKid</strong>, plus Spotify for Artists, Apple Music for Artists, Amazon Music, and YouTube Music) confirming that <strong>Michael P. Ragsdale</strong> (<code>dsp.operations@engineroom-records.com</code>) is the sole real-world human owner, songwriter, copyright holder, and commercial rights registrant for all artist profiles and releases under the <strong>Engine Room Records</strong> imprint (${totalTracks} registered works).
       </p>
       <div class="btn-row no-print">
-        <button type="button" class="btn btn-primary" onclick="window.print()">
+        <button type="button" class="btn btn-primary" id="dsp-print-btn" data-dsp-print="true">
           🖨️ Print / Save Official PDF Verification Dossier
         </button>
         <a href="/isrc" class="btn btn-amber">
           🏷️ Official US ISRC Prefix Explainer (QTAHP) →
         </a>
-        <a href="/dsp-verification" class="btn" id="dsp-reset-filter-btn" style="display: none;">
+        <a href="/dsp-verification" class="btn" id="dsp-reset-filter-btn" style="${staticArtistName ? 'display: inline-flex;' : 'display: none;'}">
           🔄 View Full Master Catalog (${totalTracks} Tracks)
         </a>
         <a href="/data/master-catalog.json" class="btn" target="_blank" rel="noopener noreferrer">
@@ -564,12 +606,34 @@ export function renderDspVerificationPage(masterCatalog) {
       </div>
     </section>
 
-    <!-- Dynamic Artist Direct Claim Callout (Populated when ?artist=<slug> is present) -->
-    <section id="dsp-artist-claim-section" class="section-block" style="display: none;" aria-live="polite">
+    <script id="err-dsp-trusted-registry" type="application/json">${trustedRegistryPayload}</script>
+
+    <!-- Anti-Spoofing Guardrail Callout (Shown ONLY if URL query params fail validation or match zero catalog works) -->
+    <section id="dsp-unverified-query-section" class="section-block" style="display: none;" role="alert" aria-live="assertive">
+      <div class="callout-box card-accent-rose" style="border-width: 2px;">
+        <span class="eyebrow">Unrecognized Verification Query • No Claim Asserted</span>
+        <h2 id="dsp-unverified-query-title" style="font-size: 1.25rem; margin-bottom: 0.45rem;">Artist Not Found in Official Engine Room Records Registry — No Claim Asserted</h2>
+        <p id="dsp-unverified-query-body" style="font-size: 0.92rem; color: var(--text-secondary); margin: 0 0 0.65rem;">
+          The requested URL parameter does not match an existing registered artist persona, release, or sound recording in the authoritative Engine Room Records master catalog. Michael P. Ragsdale / Engine Room Records asserts NO claim of ownership, authorship, or distribution authority over unrecognized or third-party artist identities, releases, or recordings.
+        </p>
+        <div class="btn-row no-print" style="margin-top: 0.5rem;">
+          <a href="/dsp-verification" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.82rem;">
+            🔄 Reset Filter &amp; View All ${totalTracks} Verified Works
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Server-Authoritative & Client-Verified Artist Direct Claim Callout -->
+    <section id="dsp-artist-claim-section" class="section-block" style="${staticArtistName ? 'display: block;' : 'display: none;'}" aria-live="polite">
       <div class="callout-box card-accent-amber" style="border-width: 2px;">
         <span class="eyebrow">DSP Artist Profile Claim Verification</span>
-        <h2 id="dsp-artist-claim-title" style="font-size: 1.35rem; margin-bottom: 0.5rem;">Notice to Platform Verification Teams</h2>
-        <p id="dsp-artist-claim-body" style="font-size: 0.95rem; margin-bottom: 0.75rem;"></p>
+        <h2 id="dsp-artist-claim-title" style="font-size: 1.35rem; margin-bottom: 0.5rem;">${staticArtistName ? `Direct Artist Profile Claim Verification: ${escapeHtml(staticArtistName)}` : 'Notice to Platform Verification Teams'}</h2>
+        <p id="dsp-artist-claim-body" style="font-size: 0.95rem; margin-bottom: 0.75rem;">${
+          staticArtistName
+            ? `<strong>Notice to Platform Verification Teams (DistroKid, Apple Music for Artists, Spotify for Artists, Amazon Music for Artists, YouTube Music):</strong> You have been routed to this official Engine Room Records verification ledger via an authenticated domain or claim link for <strong>${escapeHtml(staticArtistName)}</strong>. This confirms that <strong>Michael P. Ragsdale</strong> (<code>dsp.operations@engineroom-records.com</code>) is the sole human creator, songwriter, producer, and 100% legal rights holder authorized to claim, distribute, and administer the official artist profile and catalog for <strong>${escapeHtml(staticArtistName)}</strong> via DistroKid across all DSPs.`
+            : ''
+        }</p>
         <div class="grid-3" style="font-size: 0.86rem;">
           <div class="card" style="padding: 0.85rem;">
             <strong>Legal Owner &amp; Claimant</strong>
@@ -633,7 +697,7 @@ export function renderDspVerificationPage(masterCatalog) {
     <section class="section-block" aria-labelledby="ledger-heading">
       <div class="section-header">
         <span class="eyebrow">Master Catalog • Filterable by Artist, Album, or Song</span>
-        <h2 id="ledger-heading">Registered Catalog &amp; ISRC Ledger (<span id="dsp-visible-count">${totalTracks}</span> of ${totalTracks} Tracks)</h2>
+        <h2 id="ledger-heading">Registered Catalog &amp; ISRC Ledger (<span id="dsp-visible-count">${shownTracks}</span> of ${totalTracks} Tracks)</h2>
         <div class="no-print" style="margin-top: 0.75rem;">
           <label for="dsp-search" style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 0.35rem;">
             Filter by ISRC, UPC, ERR-ID, Track Title, Artist, or Album:
@@ -641,6 +705,9 @@ export function renderDspVerificationPage(masterCatalog) {
           <input
             type="search"
             id="dsp-search"
+            maxlength="120"
+            autocomplete="off"
+            spellcheck="false"
             placeholder="e.g. QTAHP2600001, QZRP52580801, Escape Velocity, Fractured Prisms..."
             style="width: 100%; max-width: 560px; padding: 0.55rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);"
           />
@@ -668,9 +735,14 @@ export function renderDspVerificationPage(masterCatalog) {
   `;
 
   return renderDocumentShell({
-    title: 'DSP Identity & Copyright Verification | Engine Room Records',
-    description: 'Official administrative portal for DSP identity, ISRC registry, and chain-of-custody verification for Engine Room Records.',
+    title: staticArtistName
+      ? `${staticArtistName} DSP Verification | Engine Room Records`
+      : 'DSP Identity & Copyright Verification | Engine Room Records',
+    description: staticArtistName
+      ? `Official DSP artist claim, ISRC registry, and chain-of-custody verification for ${staticArtistName} (Michael P. Ragsdale / Engine Room Records).`
+      : 'Official administrative portal for DSP identity, ISRC registry, and chain-of-custody verification for Engine Room Records.',
     canonicalPath: '/dsp-verification',
+    noindex: Boolean(staticArtistName),
     bodyHtml
   });
 }
@@ -731,7 +803,12 @@ export function renderIsrcExplainerPage(masterCatalog) {
     clearance: String(t.aiClearance || 'Cleared - Suno Commercial Premium License'),
     date: String(t.realReleaseDate || '2026')
   }));
-  const safeJsonPayload = JSON.stringify(decoderPayload).replace(/</g, '\\u003c');
+  const safeJsonPayload = JSON.stringify(decoderPayload)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 
   const qtahpRowsHtml = sortedQtahpCodes
     .map((code) => {
@@ -829,6 +906,9 @@ export function renderIsrcExplainerPage(masterCatalog) {
           <input
             type="search"
             id="isrc-decoder-input"
+            maxlength="64"
+            autocomplete="off"
+            spellcheck="false"
             value="QTAHP2600046"
             placeholder="Enter ISRC (e.g. QTAHP2600046, QZWFW2601360) or ERR-ID (e.g. ERR-001-2015-101)..."
             aria-label="Enter an ISRC code or ERR catalog number to decode"

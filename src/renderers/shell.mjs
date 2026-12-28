@@ -54,6 +54,29 @@ export function escapeHtml(str) {
 }
 
 /**
+ * Serializes a JavaScript value to JSON that is 100% safe to embed directly
+ * inside an HTML `<script type="application/ld+json">...</script>` element.
+ *
+ * Why isn't raw `JSON.stringify()` enough inside `<script>` tags?
+ *   HTML parsers scan for the literal closing sequence `</script>` (and HTML
+ *   comment openers `<!--`) BEFORE handing text to the JSON parser—ignoring JSON
+ *   string quotes completely! Replacing `<`, `>`, `&`, and Unicode line separators
+ *   (`U+2028`, `U+2029`) with standard `\uXXXX` JSON Unicode escapes preserves the
+ *   exact decoded JSON characters while making `<script>` breakout impossible.
+ *
+ * @param {any} data - Structured data object or array to serialize.
+ * @returns {string} HTML-script-safe JSON string.
+ */
+export function serializeSafeJsonForScript(data) {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+/**
  * Wraps inner page markup (`bodyHtml`) inside the complete Engine Room Records
  * HTML5 document shell.
  *
@@ -158,21 +181,12 @@ export function renderDocumentShell({
   // 5. Global footer: Enforces the Real-World Imprint vs. Fictitious In-Universe LLC
   //    disclosure, Closed Submission Policy, and CC BY-SA 4.0 / MIT licensing notices.
   return `<!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en-US" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var storedScheme = localStorage.getItem('color-scheme');
-        document.querySelector('meta[name="color-scheme"]').content = storedScheme ?? 'light dark';
-        var resolvedBsTheme = (storedScheme === 'light' || storedScheme === 'dark')
-          ? storedScheme
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-bs-theme', resolvedBsTheme);
-      } catch (e) {}
-    </script>
+    <script src="/assets/err-head.js?v=20261227a"></script>
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDesc}" />${robotsMetaHtml}${canonicalLinkHtml}
     <meta property="og:locale" content="en_US" />
@@ -193,7 +207,7 @@ export function renderDocumentShell({
     <meta name="twitter:description" content="${safeDesc}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
     <meta name="twitter:image:alt" content="${safeTitle}" />
-    <script type="application/ld+json">${JSON.stringify({
+    <script type="application/ld+json">${serializeSafeJsonForScript({
       '@context': 'https://schema.org',
       '@graph': [
         {
@@ -253,47 +267,10 @@ export function renderDocumentShell({
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/fonts/phosphor/phosphor.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-logo.css" />
-    <link rel="stylesheet" href="/assets/err-main.css?v=20261017m" />
+    <link rel="stylesheet" href="/assets/err-main.css?v=20261227a" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214b" />
-    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
+    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6 — configured externally in /assets/err-head.js for strict zero-'unsafe-inline' CSP) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      (function () {
-        var cfg = {};
-        var socialEvt = null;
-        try {
-          var u = new URL(window.location.href);
-          var sp = u.searchParams;
-          var ref = (document.referrer || '').toLowerCase();
-          var fbSrc = ref.indexOf('instagram.com') !== -1 ? 'instagram' : (ref.indexOf('threads.net') !== -1 ? 'threads' : 'facebook');
-          var clickMap = [['fbclid', fbSrc, 'social'], ['mibextid', 'facebook', 'social'], ['sfnsn', 'facebook', 'social'], ['fb_source', 'facebook', 'social'], ['fb_ref', 'facebook', 'social'], ['igshid', 'instagram', 'social'], ['igsh', 'instagram', 'social'], ['ttclid', 'tiktok', 'social'], ['li_fat_id', 'linkedin', 'social'], ['twclid', 'x', 'social'], ['rdt_cid', 'reddit', 'social'], ['msclkid', 'bing', 'cpc']];
-          for (var i = 0; i < clickMap.length; i++) {
-            if (sp.has(clickMap[i][0])) {
-              if (!sp.has('utm_source')) cfg.campaign_source = clickMap[i][1];
-              if (!sp.has('utm_medium')) cfg.campaign_medium = clickMap[i][2];
-              if (!sp.has('utm_campaign')) cfg.campaign_name = clickMap[i][1] + '_share';
-              socialEvt = { social_network: clickMap[i][1], click_id_param: clickMap[i][0], landing_path: u.pathname || '/' };
-              break;
-            }
-          }
-          var noiseKeys = ['fbclid', 'mibextid', 'sfnsn', 'fb_action_ids', 'fb_action_types', 'fb_source', 'fb_ref', 'igshid', 'igsh', 'ttclid', 'li_fat_id', 'twclid', 'rdt_cid', 'msclkid'];
-          var stripped = false;
-          for (var j = 0; j < noiseKeys.length; j++) { if (sp.has(noiseKeys[j])) { sp.delete(noiseKeys[j]); stripped = true; } }
-          if (stripped) {
-            var cleanQuery = sp.toString();
-            var cleanRel = u.pathname + (cleanQuery ? '?' + cleanQuery : '') + u.hash;
-            cfg.page_location = u.origin + cleanRel;
-            var cleanBar = function () { try { if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(window.history.state, '', cleanRel); } catch (e2) {} };
-            if (document.readyState === 'complete') cleanBar(); else window.addEventListener('load', cleanBar, { once: true });
-          }
-        } catch (e) {}
-        gtag('config', 'G-P9RG9JVYB6', cfg);
-        if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
-      })();
-    </script>
   </head>
   <body>
     <a href="#content" class="skip-link">Skip to main content</a>
@@ -456,7 +433,7 @@ export function renderDocumentShell({
       </div>
     </footer>
 
-    <script src="/assets/err-client.js?v=20261017e" defer></script>
+    <script src="/assets/err-client.js?v=20261227a" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261216a" defer></script>
   </body>
 </html>`;

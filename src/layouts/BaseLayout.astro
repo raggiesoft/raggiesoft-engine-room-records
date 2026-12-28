@@ -64,8 +64,8 @@ const ogImageMime = cleanOgImagePath.endsWith('.png')
 const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath}`;
 ---
 <!doctype html>
-<!-- Root HTML5 element declaring English (`en`) for screen readers and translation tools -->
-<html lang="en">
+<!-- Root HTML5 element declaring US English (`en-US`) for screen readers and translation tools -->
+<html lang="en-US">
   <head>
     <!-- UTF-8 character encoding ensures symbols, emojis, and smart quotes render properly -->
     <meta charset="utf-8" />
@@ -73,28 +73,8 @@ const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Declares native browser support for both Light and Dark color schemes (scrollbars, form controls) -->
     <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
-    <!--
-      Astro `is:inline` directive: Normally Astro bundles and defers scripts automatically.
-      Adding `is:inline` tells Astro to leave this tiny script right here in the document head
-      so it executes synchronously BEFORE the browser paints a single pixel—preventing a
-       jarring white-to-dark flash (FOUC) when a user has saved a custom theme preference.
-    -->
-    <script is:inline>
-      // Immediately Invoked Function Expression (IIFE): `(function() { ... })()` runs
-      // right away while keeping `saved` and `meta` scoped privately out of `window`.
-      (function () {
-        // Wrap `localStorage` access in `try / catch` because strict browser privacy
-        // modes (or sandboxed iframes) can throw a SecurityError when reading storage.
-        try {
-          var saved = localStorage.getItem('err-theme');
-          var meta = document.getElementById('meta-color-scheme');
-          // Only override the color-scheme content if the stored value is an expected theme token.
-          if (meta && (saved === 'light' || saved === 'dark')) {
-            meta.content = saved;
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <!-- Synchronous external head bootstrap (zero-FOUC theme allowlist + GA4 attribution with zero inline scripts for strict CSP) -->
+    <script src="/assets/err-head.js?v=20261227a"></script>
     <!-- Astro curly-brace interpolation `{title}` injects our JavaScript variable safely as text -->
     <title>{title}</title>
     <!-- Search engine summary snippet -->
@@ -122,68 +102,9 @@ const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath}`;
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={title} />
     <!-- Main site stylesheet defining Light/Dark tokens, responsive grids, and accessible typography -->
-    <link rel="stylesheet" href="/assets/err-main.css" />
-    <!-- Google Analytics 4 (GA4) anonymous page-view telemetry + fbclid social click-ID attribution -->
+    <link rel="stylesheet" href="/assets/err-main.css?v=20261227a" />
+    <!-- Google Analytics 4 (GA4) anonymous page-view telemetry (initialized by /assets/err-head.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
-    <script is:inline>
-      // Initialize the global `dataLayer` queue array if GA4 hasn't created it yet.
-      window.dataLayer = window.dataLayer || [];
-      // Helper function pushing analytics events onto the `dataLayer` queue.
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      // Map social click identifiers (`fbclid`, `igshid`, `ttclid`, `li_fat_id`, `twclid`, `rdt_cid`)
-      // into GA4 `campaign_source` / `campaign_medium` and clean noisy tokens out of `page_location`.
-      (function () {
-        var cfg = {};
-        var socialEvt = null;
-        try {
-          var u = new URL(window.location.href);
-          var sp = u.searchParams;
-          var ref = (document.referrer || '').toLowerCase();
-          var fbSrc = ref.indexOf('instagram.com') !== -1 ? 'instagram' : (ref.indexOf('threads.net') !== -1 ? 'threads' : 'facebook');
-          var clickMap = [
-            ['fbclid', fbSrc, 'social'],
-            ['mibextid', 'facebook', 'social'],
-            ['sfnsn', 'facebook', 'social'],
-            ['fb_source', 'facebook', 'social'],
-            ['fb_ref', 'facebook', 'social'],
-            ['igshid', 'instagram', 'social'],
-            ['igsh', 'instagram', 'social'],
-            ['ttclid', 'tiktok', 'social'],
-            ['li_fat_id', 'linkedin', 'social'],
-            ['twclid', 'x', 'social'],
-            ['rdt_cid', 'reddit', 'social'],
-            ['msclkid', 'bing', 'cpc']
-          ];
-          for (var i = 0; i < clickMap.length; i++) {
-            if (sp.has(clickMap[i][0])) {
-              if (!sp.has('utm_source')) cfg.campaign_source = clickMap[i][1];
-              if (!sp.has('utm_medium')) cfg.campaign_medium = clickMap[i][2];
-              if (!sp.has('utm_campaign')) cfg.campaign_name = clickMap[i][1] + '_share';
-              socialEvt = { social_network: clickMap[i][1], click_id_param: clickMap[i][0], landing_path: u.pathname || '/' };
-              break;
-            }
-          }
-          var noiseKeys = ['fbclid', 'mibextid', 'sfnsn', 'fb_action_ids', 'fb_action_types', 'fb_source', 'fb_ref', 'igshid', 'igsh', 'ttclid', 'li_fat_id', 'twclid', 'rdt_cid', 'msclkid'];
-          var stripped = false;
-          for (var j = 0; j < noiseKeys.length; j++) {
-            if (sp.has(noiseKeys[j])) { sp.delete(noiseKeys[j]); stripped = true; }
-          }
-          if (stripped) {
-            var cleanQuery = sp.toString();
-            var cleanRel = u.pathname + (cleanQuery ? '?' + cleanQuery : '') + u.hash;
-            cfg.page_location = u.origin + cleanRel;
-            var cleanBar = function () {
-              try { if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(window.history.state, '', cleanRel); } catch (e2) {}
-            };
-            if (document.readyState === 'complete') cleanBar();
-            else window.addEventListener('load', cleanBar, { once: true });
-          }
-        } catch (e) {}
-        gtag('config', 'G-P9RG9JVYB6', cfg);
-        if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
-      })();
-    </script>
   </head>
   <body>
     <!-- Keyboard accessibility bypass link: stays off-screen until focused via the Tab key -->
