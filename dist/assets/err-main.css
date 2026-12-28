@@ -755,9 +755,16 @@ th {
 }
 
 /* Print Stylesheet (Used by the "Print / Save Official PDF Verification Dossier" button on /dsp-verification):
- * Hides interactive navigation/search controls (`.no-print`) and forces high-contrast black ink on white paper. */
+ * Hides interactive navigation/search controls (`.no-print`), suppresses unrelated multi-band bullets when
+ * printing a single-artist verification dossier (`html[data-dsp-scoped-artist]`), and forces crisp black ink on white paper. */
 @media print {
   .site-header, .no-print {
+    display: none !important;
+  }
+  html[data-dsp-scoped-artist] [data-multi-artist-roster-note="true"] {
+    display: none !important;
+  }
+  html[data-dsp-scoped-artist]:not([data-dsp-scoped-artist="the-stardust-engine"]) [data-stardust-only-note="true"] {
     display: none !important;
   }
   body {

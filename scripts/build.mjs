@@ -288,7 +288,7 @@ function buildSite() {
     renderArtistsIndexPage(catalog).replace('</main>', `${masterIndexHtml}\n    </main>`)
   );
   writeDistFile('commercial-licensing/index.html', renderCommercialLicensingPage());
-  writeDistFile('dsp-verification/index.html', renderDspVerificationPage(masterCatalog));
+  writeDistFile('dsp-verification/index.html', renderDspVerificationPage(masterCatalog, '', catalog));
   // Pre-render server-authoritative static per-artist verification dossiers (`/dsp-verification/<slug>/index.html`)
   // for all 8 registered Engine Room Records artist personas (zero JS required to read verified claims!).
   const registeredDspArtistSlugs = [
@@ -304,7 +304,7 @@ function buildSite() {
   for (const dspArtistSlug of registeredDspArtistSlugs) {
     writeDistFile(
       `dsp-verification/${dspArtistSlug}/index.html`,
-      renderDspVerificationPage(masterCatalog, dspArtistSlug)
+      renderDspVerificationPage(masterCatalog, dspArtistSlug, catalog)
     );
   }
   writeDistFile('isrc/index.html', renderIsrcExplainerPage(masterCatalog));

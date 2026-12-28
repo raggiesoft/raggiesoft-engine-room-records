@@ -30,16 +30,24 @@
  *        `dsp.operations@engineroom-records.com`, US ISRC Prefix `QTAHP`, Reg. `#185611`)
  *        so URL parameters, `localStorage`, and DOM attributes can NEVER alter the
  *        claimant identity or inject unverified artist/release/track claims.
- *      - Prevents **Reflected DOM-Based XSS (`CWE-79`)** by constructing 100% of
- *        dynamic Artist Claim and Single-Track Affidavit DOM nodes with
- *        `document.createElement` and `document.createTextNode` (zero `.innerHTML`!).
- *      - Prevents **Legal-Affidavit Spoofing (`CWE-345`)** by resolving `?artist=`,
- *        `?album=`, and `?track=` strictly against a null-prototype (`Object.create(null)`)
- *        trusted registry—rendering an explicit `"Artist Not Found"` / `"Recording Not Found"`
- *        non-claim notice whenever an unknown, malformed, or prototype-key slug is supplied.
+ *      - Hydrates an immediate per-artist **Verified Live Commercial DSP Releases**
+ *        table (UPC, release date, P/C-line credits, and direct Spotify, Apple Music,
+ *        Amazon Music, and YouTube Music store links) for human DSP reviewers, and
+ *        sets `html[data-dsp-scoped-artist]` so printed single-artist PDFs hide
+ *        unrelated bands' notes.
+ *      - Displays authoritative version-qualified titles (distinguishing e.g.
+ *        *"The Promise (Corporate Demo)"* [`QZTBA2678359`] from
+ *        *"The Promise (Sabotage Demo)"* [`QZTBA2678360`]), globally unique composite
+ *        entry keys (`artistSlug/albumSlug/trackSlug`), and a 1-click **Commercial
+ *        DSP Releases Only (With UPC)** filter toggle.
+ *      - Prevents **Reflected DOM-Based XSS (`CWE-79`)** via pure `createElement` /
+ *        `createTextNode` DOM construction (zero `.innerHTML`!) and prevents
+ *        **Legal-Affidavit Spoofing (`CWE-345`)** by rendering an explicit `"Not Found"`
+ *        non-claim notice on any unknown, malformed, or prototype-key slug.
  *   5. Interactive ISRC & ERR Catalog Decoder (`/isrc`): Parses 12-character ISO 3901
- *      ISRCs (e.g., `QTAHP2600046`) and `ERR` catalog IDs (e.g., `ERR-001-2015-101`)
- *      using pure DOM node construction (`zero .innerHTML`) and input clamping (`<= 64` chars).
+ *      ISRCs (`QTAHP2600046`) and release-scoped `ERR` catalog numbers
+ *      (`ERR-001-1997-101`), cleanly distinguishing Single-ISRC multi-release masters
+ *      from distinct same-era releases that share an era-positional `ERR-ID`!
  *   6. Jessica Miller Center Live PST Telemetry (`/jessica-miller-center`): Updates
  *      in-universe circadian lighting & quiet-hour indicators externally via `textContent`
  *      so zero pages in `ported-pages.json` require inline `<script>` tags.
@@ -144,16 +152,6 @@
   }
 
   // --- SHARED SAFE DOM CONSTRUCTION HELPERS (ZERO `.innerHTML` ANYWHERE!) ---
-  /**
-   * Builds a real DOM element using `document.createElement` and `document.createTextNode`.
-   * Because strings are always inserted via `createTextNode`, `<` and `>` can NEVER be
-   * interpreted as HTML tags or event handlers by the browser.
-   *
-   * @param {string} tagName
-   * @param {Object|null} attrs
-   * @param {Array<Node|string>} children
-   * @returns {HTMLElement}
-   */
   function createDomNode(tagName, attrs, children) {
     var node = document.createElement(tagName);
     if (attrs) {
@@ -162,7 +160,6 @@
         var key = keys[k];
         var val = attrs[key];
         if (val === null || val === undefined) continue;
-        // Block any accidental `on*` event attribute or unsafe `javascript:`/`data:` href.
         if (/^on/i.test(key)) continue;
         if ((key === 'href' || key === 'src') && !isSafeHref(String(val))) continue;
         if (key === 'className') {
@@ -192,13 +189,6 @@
     }
   }
 
-  /**
-   * Allows only relative root paths (`/dsp-verification...`, `/isrc...`) or explicit
-   * `https://` links—blocking `javascript:`, `data:`, `vbscript:`, or protocol-relative `//` URLs.
-   *
-   * @param {string} url
-   * @returns {boolean}
-   */
   function isSafeHref(url) {
     if (!url) return false;
     if (url.charAt(0) === '/' && url.charAt(1) !== '/') return true;
@@ -223,6 +213,7 @@
 
   // --- 4. SERVER-AUTHORITATIVE DSP VERIFICATION LEDGER (/dsp-verification) ---
   var searchInput = document.getElementById('dsp-search');
+  var commercialOnlyToggle = document.getElementById('dsp-commercial-only-toggle');
   var table = document.getElementById('dsp-ledger-table');
   var trustedRegistryEl = document.getElementById('err-dsp-trusted-registry');
   var visibleCountEl = document.getElementById('dsp-visible-count');
@@ -233,6 +224,7 @@
   var artistClaimSection = document.getElementById('dsp-artist-claim-section');
   var artistClaimTitle = document.getElementById('dsp-artist-claim-title');
   var artistClaimBody = document.getElementById('dsp-artist-claim-body');
+  var artistReleasesBox = document.getElementById('dsp-artist-releases-box');
   var trackAffidavitSection = document.getElementById('dsp-track-affidavit-section');
   var trackAffidavitTitle = document.getElementById('dsp-affidavit-track-title');
   var trackAffidavitSubtitle = document.getElementById('dsp-affidavit-subtitle');
@@ -251,7 +243,6 @@
     return s;
   }
 
-  // Null-prototype authoritative roster map (`Object.create(null)` has zero `Object.prototype` keys).
   var TRUSTED_ARTISTS = Object.create(null);
   TRUSTED_ARTISTS['the-stardust-engine'] = 'The Stardust Engine';
   TRUSTED_ARTISTS['fractured-prisms'] = 'Fractured Prisms';
@@ -263,37 +254,227 @@
   TRUSTED_ARTISTS['firelight'] = 'Firelight';
   Object.freeze(TRUSTED_ARTISTS);
 
+  /**
+   * Builds the per-artist Verified Live Commercial DSP Releases table via pure DOM
+   * nodes (zero `.innerHTML`), giving Spotify/Apple/Amazon/YouTube reviewers 1-click
+   * UPC, credit, and store links right inside the top claim card.
+   */
+  function renderArtistDspReleasesDom(container, artistSlug, artistDisplayName, allDspReleases, albumFilterSlug) {
+    if (!container || !artistSlug || !artistDisplayName) return;
+    clearDomChildren(container);
+
+    var matchingReleases = [];
+    for (var i = 0; i < allDspReleases.length; i++) {
+      var rel = allDspReleases[i];
+      if (rel.artistSlug === artistSlug && (!albumFilterSlug || rel.albumSlug === albumFilterSlug)) {
+        matchingReleases.push(rel);
+      }
+    }
+
+    if (matchingReleases.length === 0) {
+      var webOnlyNotice = createDomNode(
+        'div',
+        {
+          className: 'card',
+          style: 'padding: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);'
+        },
+        [
+          createDomNode('strong', null, ['Commercial DSP Delivery Status: ']),
+          albumFilterSlug
+            ? 'The selected release is a first-party web archive hosted directly on '
+            : createDomNode('em', null, [artistDisplayName]),
+          albumFilterSlug
+            ? ''
+            : ' is currently distributed directly as a first-party web archive on ',
+          createDomNode('a', { href: 'https://music.raggiesoft.com/' + encodeURIComponent(artistSlug) }, [
+            'music.raggiesoft.com'
+          ]),
+          ' (registered under US ISRC Prefix ',
+          createDomNode('code', null, [LEGAL_ISRC_PREFIX]),
+          ') with zero external commercial DSP barcode assigned to this selection yet.'
+        ]
+      );
+      container.appendChild(webOnlyNotice);
+      return;
+    }
+
+    var tbody = createDomNode('tbody', null, []);
+    for (var r = 0; r < matchingReleases.length; r++) {
+      var item = matchingReleases[r];
+      var storeLinks = [];
+      if (item.spotifyUrl) {
+        storeLinks.push(
+          createDomNode(
+            'a',
+            {
+              href: item.spotifyUrl,
+              className: 'btn',
+              style: 'padding: 0.22rem 0.55rem; font-size: 0.75rem;',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            ['🟢 Spotify ↗']
+          )
+        );
+      }
+      if (item.appleUrl) {
+        storeLinks.push(
+          createDomNode(
+            'a',
+            {
+              href: item.appleUrl,
+              className: 'btn',
+              style: 'padding: 0.22rem 0.55rem; font-size: 0.75rem;',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            ['🍎 Apple ↗']
+          )
+        );
+      }
+      if (item.amazonUrl) {
+        storeLinks.push(
+          createDomNode(
+            'a',
+            {
+              href: item.amazonUrl,
+              className: 'btn',
+              style: 'padding: 0.22rem 0.55rem; font-size: 0.75rem;',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            ['🛒 Amazon ↗']
+          )
+        );
+      }
+      if (item.youtubeUrl) {
+        storeLinks.push(
+          createDomNode(
+            'a',
+            {
+              href: item.youtubeUrl,
+              className: 'btn',
+              style: 'padding: 0.22rem 0.55rem; font-size: 0.75rem;',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            ['▶️ YouTube ↗']
+          )
+        );
+      }
+
+      var trNode = createDomNode('tr', null, [
+        createDomNode('td', null, [
+          createDomNode('strong', null, [item.albumTitle]),
+          createDomNode('div', { style: 'font-size: 0.75rem; color: var(--text-secondary);' }, [
+            String(item.trackCount) + ' Tracks • Released ' + (item.releaseDate || '2026')
+          ])
+        ]),
+        createDomNode('td', null, [createDomNode('code', null, [item.upc])]),
+        createDomNode('td', { style: 'font-size: 0.78rem; color: var(--text-secondary);' }, [
+          'Songwriter: ',
+          createDomNode('strong', null, [LEGAL_CLAIMANT_NAME]),
+          createDomNode('br', null, []),
+          '© & ℗ 2026 Engine Room Records'
+        ]),
+        createDomNode('td', { className: 'no-print', style: 'display: flex; gap: 0.3rem; flex-wrap: wrap;' }, storeLinks)
+      ]);
+      tbody.appendChild(trNode);
+    }
+
+    var wrapper = createDomNode('div', { style: 'margin-top: 0.85rem;' }, [
+      createDomNode(
+        'div',
+        {
+          style:
+            'font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-amber); margin-bottom: 0.4rem;'
+        },
+        [
+          'Verified Live Commercial DSP Releases for ' +
+            artistDisplayName +
+            ' (' +
+            matchingReleases.length +
+            (matchingReleases.length === 1 ? ' Release' : ' Releases') +
+            ')'
+        ]
+      ),
+      createDomNode('div', { className: 'table-wrap' }, [
+        createDomNode('table', null, [
+          createDomNode('thead', null, [
+            createDomNode('tr', null, [
+              createDomNode('th', { scope: 'col' }, ['Release Title & Date']),
+              createDomNode('th', { scope: 'col' }, ['12-Digit UPC']),
+              createDomNode('th', { scope: 'col' }, ['DSP Credits & P/C-Line']),
+              createDomNode('th', { scope: 'col', className: 'no-print' }, ['Live Store Links'])
+            ])
+          ]),
+          tbody
+        ])
+      ])
+    ]);
+    container.appendChild(wrapper);
+  }
+
   if (table) {
-    // Parse and freeze the server-generated catalog snapshot embedded at build time
-    // so affidavit metadata comes strictly from the authoritative JSON ledger, never
-    // from mutable DOM attributes or URL parameters.
     var trustedTracks = [];
+    var trustedDspReleases = [];
     if (trustedRegistryEl) {
       try {
-        var parsedReg = JSON.parse(trustedRegistryEl.textContent || '[]');
-        if (Array.isArray(parsedReg)) {
-          trustedTracks = parsedReg.map(function (entry) {
-            return Object.freeze({
-              artistSlug: String(entry.artistSlug || '').toLowerCase(),
-              artistName: String(entry.artistName || ''),
-              albumSlug: String(entry.albumSlug || '').toLowerCase(),
-              albumTitle: String(entry.albumTitle || ''),
-              trackSlug: String(entry.trackSlug || '').toLowerCase(),
-              trackTitle: String(entry.trackTitle || ''),
-              errId: String(entry.errId || 'ERR'),
-              isrc: String(entry.isrc || 'Pending'),
-              upc: String(entry.upc || 'N/A'),
-              distributor: String(entry.distributor || 'DistroKid'),
-              clearance: String(entry.clearance || 'Suno Commercial Pro Plan'),
-              releaseDate: String(entry.releaseDate || '')
-            });
+        var parsedReg = JSON.parse(trustedRegistryEl.textContent || '{}');
+        var rawTracks = Array.isArray(parsedReg)
+          ? parsedReg
+          : parsedReg && Array.isArray(parsedReg.tracks)
+            ? parsedReg.tracks
+            : [];
+        var rawReleases =
+          parsedReg && !Array.isArray(parsedReg) && Array.isArray(parsedReg.dspReleases)
+            ? parsedReg.dspReleases
+            : [];
+
+        trustedTracks = rawTracks.map(function (entry) {
+          var aSlug = String(entry.artistSlug || '').toLowerCase();
+          var alSlug = String(entry.albumSlug || '').toLowerCase();
+          var trSlug = String(entry.trackSlug || '').toLowerCase();
+          return Object.freeze({
+            entryKey: String(entry.entryKey || aSlug + '/' + alSlug + '/' + trSlug),
+            artistSlug: aSlug,
+            artistName: String(entry.artistName || ''),
+            albumSlug: alSlug,
+            albumTitle: String(entry.albumTitle || ''),
+            trackSlug: trSlug,
+            trackTitle: String(entry.trackTitle || ''),
+            trackVersion: String(entry.trackVersion || ''),
+            errId: String(entry.errId || 'ERR'),
+            isrc: String(entry.isrc || 'Pending'),
+            upc: String(entry.upc || ''),
+            distributor: String(entry.distributor || 'DistroKid'),
+            clearance: String(entry.clearance || 'Suno Commercial Pro Plan'),
+            releaseDate: String(entry.releaseDate || '')
           });
-        }
+        });
+
+        trustedDspReleases = rawReleases.map(function (rel) {
+          return Object.freeze({
+            artistSlug: String(rel.artistSlug || '').toLowerCase(),
+            artistName: String(rel.artistName || ''),
+            albumSlug: String(rel.albumSlug || '').toLowerCase(),
+            albumTitle: String(rel.albumTitle || ''),
+            upc: String(rel.upc || ''),
+            releaseDate: String(rel.releaseDate || ''),
+            trackCount: Number(rel.trackCount || 0),
+            spotifyUrl: String(rel.spotifyUrl || ''),
+            appleUrl: String(rel.appleUrl || ''),
+            amazonUrl: String(rel.amazonUrl || ''),
+            youtubeUrl: String(rel.youtubeUrl || '')
+          });
+        });
       } catch (e) {
         trustedTracks = [];
+        trustedDspReleases = [];
       }
     }
     Object.freeze(trustedTracks);
+    Object.freeze(trustedDspReleases);
 
     var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
     var params = new URLSearchParams(window.location.search);
@@ -313,7 +494,6 @@
     var trackSyntaxInvalid = Boolean(rawTrackInput) && !paramTrack;
     var hasSyntaxViolation = artistSyntaxInvalid || albumSyntaxInvalid || trackSyntaxInvalid;
 
-    // Verify `?artist=` strictly against the 8 registered roster identities first!
     var isRegisteredArtistSlug = !normArtist || Boolean(TRUSTED_ARTISTS[normArtist]);
 
     if (hasAnyQueryFilter && resetBtn) {
@@ -326,7 +506,6 @@
       return lower === paramTrack || stripDiscTrackPrefix(lower) === paramTrackCanonical;
     }
 
-    // Resolve authoritative catalog record(s) from the frozen build-time registry (`trustedTracks`).
     var matchedAlbumRecord = null;
     var matchedTrackRecord = null;
     var anyRecordMatchedAllParams = false;
@@ -363,9 +542,28 @@
       isRegisteredArtistSlug &&
       (anyRecordMatchedAllParams || isArtistOnlyVerified);
 
+    // Helper syncing single-artist print & screen scope (`html[data-dsp-scoped-artist]`)
+    // so unrelated artists' notes (like The Stardust Engine's "Horizon Line" remaster note)
+    // hide automatically when a reviewer is verifying a different artist!
+    function applyArtistScopeAttribute(scopedSlug) {
+      if (!document.documentElement) return;
+      if (scopedSlug) {
+        document.documentElement.setAttribute('data-dsp-scoped-artist', scopedSlug);
+      } else {
+        document.documentElement.removeAttribute('data-dsp-scoped-artist');
+      }
+      var stardustNotes = document.querySelectorAll
+        ? document.querySelectorAll('[data-stardust-only-note="true"]')
+        : [];
+      for (var s = 0; s < stardustNotes.length; s++) {
+        stardustNotes[s].style.display =
+          scopedSlug && scopedSlug !== 'the-stardust-engine' ? 'none' : '';
+      }
+    }
+
     // 4A. Explicit "Artist Not Found" / "Recording Not Found" Response for Unknown or Malformed Slugs
-    // Ensures untrusted URL parameters NEVER contribute arbitrary content to any legal declaration!
     if (hasAnyQueryFilter && !isQueryVerified) {
+      applyArtistScopeAttribute('');
       if (artistClaimSection) artistClaimSection.style.display = 'none';
       if (trackAffidavitSection) trackAffidavitSection.style.display = 'none';
       if (unverifiedSection) {
@@ -391,12 +589,13 @@
       }
     }
 
-    // 4B. Populate Authoritative Artist / Release Claim Banner (Strictly from Frozen Registry)
+    // 4B. Populate Authoritative Artist / Release Claim Banner + Live DSP Releases Table
     if (isQueryVerified && (normArtist || paramAlbum) && artistClaimSection && artistClaimTitle && artistClaimBody) {
       var authoritativeSource = matchedTrackRecord || matchedAlbumRecord;
+      var resolvedArtistSlug =
+        normArtist || (authoritativeSource && authoritativeSource.artistSlug) || '';
       var verifiedArtistName =
-        TRUSTED_ARTISTS[normArtist] ||
-        (authoritativeSource && TRUSTED_ARTISTS[authoritativeSource.artistSlug]) ||
+        TRUSTED_ARTISTS[resolvedArtistSlug] ||
         (authoritativeSource && authoritativeSource.artistName) ||
         '';
       var verifiedAlbumTitle =
@@ -405,6 +604,8 @@
         paramAlbum && authoritativeSource ? authoritativeSource.upc : '';
 
       if (verifiedArtistName) {
+        applyArtistScopeAttribute(resolvedArtistSlug);
+
         artistClaimTitle.textContent = verifiedAlbumTitle
           ? 'Direct Release & Artist Claim Verification: ' + verifiedArtistName + ' — ' + verifiedAlbumTitle
           : 'Direct Artist Profile Claim Verification: ' + verifiedArtistName;
@@ -444,11 +645,19 @@
         artistClaimBody.appendChild(createDomNode('strong', null, [verifiedArtistName]));
         artistClaimBody.appendChild(document.createTextNode(' via DistroKid across all DSPs.'));
 
+        renderArtistDspReleasesDom(
+          artistReleasesBox,
+          resolvedArtistSlug,
+          verifiedArtistName,
+          trustedDspReleases,
+          paramAlbum
+        );
+
         artistClaimSection.style.display = 'block';
       }
     }
 
-    // 4C. Populate Authoritative Single-Track Affidavit (Strictly from Frozen Registry)
+    // 4C. Populate Authoritative Single-Track Affidavit (with Version & Globally Unique Composite Key)
     if (
       isQueryVerified &&
       paramTrack &&
@@ -459,6 +668,8 @@
       trackAffidavitDetails
     ) {
       var recArtistName = TRUSTED_ARTISTS[matchedTrackRecord.artistSlug] || matchedTrackRecord.artistName;
+      applyArtistScopeAttribute(matchedTrackRecord.artistSlug);
+
       trackAffidavitTitle.textContent =
         'Verified Recording: "' + matchedTrackRecord.trackTitle + '" — ' + recArtistName;
       trackAffidavitSubtitle.textContent =
@@ -475,12 +686,31 @@
         return createDomNode('div', null, children);
       };
 
-      var leftCard = createDomNode('div', { className: 'card', style: 'padding: 0.9rem;' }, [
-        makeDetailLine('ISRC Code', createDomNode('code', null, [matchedTrackRecord.isrc])),
-        makeDetailLine('Release UPC', createDomNode('code', null, [matchedTrackRecord.upc])),
-        makeDetailLine('Catalog ID', createDomNode('code', null, [matchedTrackRecord.errId])),
-        makeDetailLine('Release Date', matchedTrackRecord.releaseDate)
-      ]);
+      var leftLines = [
+        makeDetailLine('ISRC Code', createDomNode('code', null, [matchedTrackRecord.isrc]))
+      ];
+      if (matchedTrackRecord.trackVersion) {
+        leftLines.push(
+          makeDetailLine('Recording Version', createDomNode('span', { className: 'badge' }, [matchedTrackRecord.trackVersion]))
+        );
+      }
+      leftLines.push(
+        makeDetailLine(
+          'Release UPC',
+          matchedTrackRecord.upc
+            ? createDomNode('code', null, [matchedTrackRecord.upc])
+            : 'Web-Only Archive (Non-DSP)'
+        )
+      );
+      leftLines.push(
+        makeDetailLine('Catalog ID (Release-Scoped)', createDomNode('code', null, [matchedTrackRecord.errId]))
+      );
+      leftLines.push(
+        makeDetailLine('Composite Entry Key', createDomNode('code', null, [matchedTrackRecord.entryKey]))
+      );
+      leftLines.push(makeDetailLine('Release Date', matchedTrackRecord.releaseDate));
+
+      var leftCard = createDomNode('div', { className: 'card', style: 'padding: 0.9rem;' }, leftLines);
 
       var ownerLine = createDomNode('div', null, [
         createDomNode('strong', null, ['Legal Owner:']),
@@ -511,11 +741,17 @@
       trackAffidavitSection.style.display = 'block';
     }
 
-    // 4D. Table Row Filter
+    // 4D. Table Row Filter (URL Params + Live Search + Commercial DSP Only Toggle)
     function filterByParamsAndSearch(q) {
       var needle = String(q || '').trim().slice(0, 120).toLowerCase();
+      var commercialOnly = Boolean(commercialOnlyToggle && commercialOnlyToggle.checked);
       var shown = 0;
       rows.forEach(function (row) {
+        if (commercialOnly && row.getAttribute('data-has-upc') !== 'true') {
+          row.style.display = 'none';
+          return;
+        }
+
         var rArtist = (row.getAttribute('data-artist') || '').toLowerCase();
         var rAlbum = (row.getAttribute('data-album') || '').toLowerCase();
         var rTrack = (row.getAttribute('data-track') || '').toLowerCase();
@@ -541,9 +777,11 @@
         }
         var text = (row.textContent || '').toLowerCase();
         var attrs = [
+          row.getAttribute('data-entry-key') || '',
           rArtist,
           rAlbum,
           rTrack,
+          row.getAttribute('data-track-version') || '',
           row.getAttribute('data-isrc') || '',
           row.getAttribute('data-upc') || ''
         ]
@@ -569,6 +807,11 @@
     if (searchInput) {
       searchInput.addEventListener('input', function (e) {
         filterByParamsAndSearch(e.target.value);
+      });
+    }
+    if (commercialOnlyToggle) {
+      commercialOnlyToggle.addEventListener('change', function () {
+        filterByParamsAndSearch(searchInput ? searchInput.value : '');
       });
     }
   }
@@ -599,14 +842,15 @@
     ROSTER_MAP['008'] = 'The Hoshizora Ensemble (1970s Japanese City Pop / Jazz Fusion)';
     Object.freeze(ROSTER_MAP);
 
-    function runDecoder(rawQuery, shouldScroll) {
+    function runDecoder(rawQuery, shouldScroll, scopedAlbumSlug, scopedTrackSlug) {
       var clean = String(rawQuery || '').trim().slice(0, 64).toUpperCase();
       clearDomChildren(decoderResult);
       if (!clean) {
         return;
       }
 
-      var normalizedIsrcCandidate = clean.indexOf('ERR-') === 0 ? '' : clean.replace(/[^A-Z0-9]/g, '');
+      var isErrQuery = clean.indexOf('ERR-') === 0;
+      var normalizedIsrcCandidate = isErrQuery ? '' : clean.replace(/[^A-Z0-9]/g, '');
 
       var matches = [];
       for (var i = 0; i < catalogList.length; i++) {
@@ -622,23 +866,68 @@
         }
       }
 
-      var resolvedIsrc = matches.length > 0 ? String(matches[0].isrc || '').toUpperCase() : normalizedIsrcCandidate;
-      var resolvedErr =
-        matches.length > 0 ? String(matches[0].err_id || '').toUpperCase() : clean.indexOf('ERR-') === 0 ? clean : '';
+      // Optional deep-link release scope (`?code=ERR-001-1997-101&album=1997-hard-reset&track=...`):
+      // When clicked from a specific album row on `/dsp-verification`, put that exact release first!
+      if (scopedAlbumSlug && matches.length > 1) {
+        matches.sort(function (a, b) {
+          var aHit =
+            String(a.albumSlug || '').toLowerCase() === scopedAlbumSlug &&
+            (!scopedTrackSlug || String(a.trackSlug || '').toLowerCase() === scopedTrackSlug)
+              ? 0
+              : 1;
+          var bHit =
+            String(b.albumSlug || '').toLowerCase() === scopedAlbumSlug &&
+            (!scopedTrackSlug || String(b.trackSlug || '').toLowerCase() === scopedTrackSlug)
+              ? 0
+              : 1;
+          return aHit - bHit;
+        });
+      }
 
-      if (resolvedIsrc && matches.length === 1) {
-        for (var k = 0; k < catalogList.length; k++) {
-          var sibling = catalogList[k];
-          if (
-            String(sibling.isrc || '').toUpperCase() === resolvedIsrc &&
-            String(sibling.err_id || '').toUpperCase() !== String(matches[0].err_id || '').toUpperCase()
-          ) {
-            matches.push(sibling);
+      // If a single recording matched by ERR-ID, pull in any true compilation sibling sharing
+      // that EXACT same non-empty ISRC under the ISO 3901 Permanent Single-ISRC Rule.
+      if (matches.length === 1) {
+        var singleIsrc = String(matches[0].isrc || '').toUpperCase();
+        if (singleIsrc && singleIsrc !== 'PENDING') {
+          for (var k = 0; k < catalogList.length; k++) {
+            var sibling = catalogList[k];
+            var sibEntryKey = String(sibling.entryKey || sibling.albumSlug + '/' + sibling.trackSlug);
+            var primaryEntryKey = String(matches[0].entryKey || matches[0].albumSlug + '/' + matches[0].trackSlug);
+            if (String(sibling.isrc || '').toUpperCase() === singleIsrc && sibEntryKey !== primaryEntryKey) {
+              matches.push(sibling);
+            }
           }
         }
       }
 
-      // 1. Render ISO 3901:2019 12-Character ISRC Anatomy via Safe DOM Nodes
+      // Collect distinct non-empty ISRCs across `matches` so we NEVER conflate distinct
+      // songs sharing an era-positional `ERR-ID` (e.g. `ERR-001-1997-101` across *Hard Reset*
+      // and *Forger Nation War Chest*) with Single-ISRC compilation siblings!
+      var distinctIsrcs = [];
+      for (var dIdx = 0; dIdx < matches.length; dIdx++) {
+        var mIsrc = String(matches[dIdx].isrc || '').toUpperCase();
+        if (mIsrc && mIsrc !== 'PENDING' && distinctIsrcs.indexOf(mIsrc) === -1) {
+          distinctIsrcs.push(mIsrc);
+        }
+      }
+
+      var resolvedIsrc = !isErrQuery
+        ? matches.length > 0
+          ? String(matches[0].isrc || '').toUpperCase()
+          : normalizedIsrcCandidate
+        : distinctIsrcs.length === 1
+          ? distinctIsrcs[0]
+          : scopedAlbumSlug && matches.length > 0
+            ? String(matches[0].isrc || '').toUpperCase()
+            : '';
+
+      var resolvedErr = isErrQuery
+        ? clean
+        : matches.length === 1 || distinctIsrcs.length === 1
+          ? String(matches[0].err_id || '').toUpperCase()
+          : '';
+
+      // 1. Render ISO 3901:2019 12-Character ISRC Anatomy when a single target ISRC is resolved
       if (resolvedIsrc && /^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$/.test(resolvedIsrc)) {
         var ctry = resolvedIsrc.slice(0, 2);
         var reg = resolvedIsrc.slice(2, 5);
@@ -732,7 +1021,7 @@
                   'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem;'
               },
               [
-                createDomNode('span', { className: 'badge' }, ['Shared Real-World & In-Universe Catalog Number']),
+                createDomNode('span', { className: 'badge' }, ['Release-Scoped Era-Positional Catalog Number']),
                 createDomNode(
                   'code',
                   { style: 'font-size: 1.15rem; font-weight: 800; color: var(--accent-emerald);' },
@@ -771,8 +1060,25 @@
         decoderResult.appendChild(errCard);
       }
 
-      // 3. Render Matched Catalog Recording Card(s) via Safe DOM Nodes
+      // 3. Render Matched Catalog Recording Card(s) with Accurate Single-ISRC vs. Multi-Release ERR-ID Labeling
       if (matches.length > 0) {
+        var headerBannerText =
+          matches.length === 1
+            ? '✓ Verified in Master Catalog (1 Release Entry)'
+            : distinctIsrcs.length <= 1 && distinctIsrcs.length > 0 && !isErrQuery
+              ? '✓ Verified in Master Catalog (' +
+                matches.length +
+                ' Linked Release Entries under Permanent Single-ISRC Rule)'
+              : distinctIsrcs.length === 1
+                ? '✓ Verified in Master Catalog (' +
+                  matches.length +
+                  ' Linked Release Entries Sharing ISRC ' +
+                  distinctIsrcs[0] +
+                  ' under Permanent Single-ISRC Rule)'
+                : '✓ Verified Era-Positional ERR-ID Across ' +
+                  matches.length +
+                  ' Distinct Releases (Each Recording Disambiguated by Unique ISRC & Composite Entry Key)';
+
         var wrapper = createDomNode('div', null, [
           createDomNode(
             'div',
@@ -780,20 +1086,16 @@
               style:
                 'font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; letter-spacing: 0.05em;'
             },
-            [
-              '✓ Verified in Master Catalog (' +
-                matches.length +
-                (matches.length === 1
-                  ? ' Release Entry'
-                  : ' Linked Release Entries under Permanent Single-ISRC Rule') +
-                ')'
-            ]
+            [headerBannerText]
           )
         ]);
 
         for (var mIdx = 0; mIdx < matches.length; mIdx++) {
           var m = matches[mIdx];
           var cleanSongSlug = stripDiscTrackPrefix(m.trackSlug || '');
+          var compositeKey = String(
+            m.entryKey || String(m.artistSlug || '') + '/' + String(m.albumSlug || '') + '/' + String(m.trackSlug || '')
+          );
           var listenHref =
             'https://music.raggiesoft.com/' +
             encodeURIComponent(String(m.artistSlug || '')) +
@@ -813,12 +1115,17 @@
             createDomNode('span', null, [
               createDomNode('strong', null, ['ISRC:']),
               ' ',
-              createDomNode('code', null, [String(m.isrc || '')])
+              createDomNode('code', null, [String(m.isrc || 'Pending')])
             ]),
             createDomNode('span', null, [
               createDomNode('strong', null, ['ERR-ID:']),
               ' ',
               createDomNode('code', null, [String(m.err_id || '')])
+            ]),
+            createDomNode('span', null, [
+              createDomNode('strong', null, ['Entry Key:']),
+              ' ',
+              createDomNode('code', null, [compositeKey])
             ])
           ];
           if (m.upc) {
@@ -922,20 +1229,22 @@
     var initialParam = (urlParams.get('code') || urlParams.get('isrc') || urlParams.get('err') || '')
       .trim()
       .slice(0, 64);
+    var initialAlbumScope = sanitizeSlugParam(urlParams.get('album'));
+    var initialTrackScope = sanitizeSlugParam(urlParams.get('track'));
     if (initialParam) {
       decoderInput.value = initialParam.toUpperCase();
-      runDecoder(decoderInput.value, true);
+      runDecoder(decoderInput.value, true, initialAlbumScope, initialTrackScope);
     } else {
-      runDecoder(decoderInput.value || 'QTAHP2600046', false);
+      runDecoder(decoderInput.value || 'QTAHP2600046', false, '', '');
     }
 
     decoderInput.addEventListener('input', function (e) {
-      runDecoder(e.target.value, false);
+      runDecoder(e.target.value, false, '', '');
     });
 
     if (decoderBtn) {
       decoderBtn.addEventListener('click', function () {
-        runDecoder(decoderInput.value, false);
+        runDecoder(decoderInput.value, false, '', '');
       });
     }
 
@@ -949,15 +1258,13 @@
           try {
             window.history.replaceState(null, '', '/isrc?code=' + encodeURIComponent(targetCode));
           } catch (err) {}
-          runDecoder(targetCode, true);
+          runDecoder(targetCode, true, '', '');
         }
       }
     });
   }
 
   // --- 6. JESSICA MILLER CENTER PST TELEMETRY (/jessica-miller-center) ---
-  // Moved out of inline `<script>` in `ported-pages.json` so all 80+ HTML pages on
-  // `engineroom.raggiesoft.com` run with ZERO inline executable scripts under strict CSP.
   var jmcQuietText = document.getElementById('quiet-hour-text');
   if (jmcQuietText) {
     try {

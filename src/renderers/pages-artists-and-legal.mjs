@@ -173,12 +173,22 @@ export function renderArtistDetailPage(slug, catalog) {
     .join('\n');
 
   // Render release cards with cover art, release year, track count, streaming handoff,
-  // and optional CC BY-SA 4.0 128kbps MP3 `.zip` download link (or a fallback box if empty).
+  // live commercial DSP store verification buttons (Spotify, Apple Music, Amazon Music,
+  // YouTube Music), and optional CC BY-SA 4.0 128kbps MP3 `.zip` download link.
   const albumsHtml =
     artistAlbums.length > 0
       ? artistAlbums
           .map((album) => {
             const listeningRoomAlbumUrl = `https://music.raggiesoft.com/${album.artistSlug}/${album.slug}`;
+            const spotifyAlbumUrl = album.spotifyId ? `https://open.spotify.com/album/${encodeURIComponent(album.spotifyId)}` : '';
+            const appleAlbumUrl = album.appleId ? `https://music.apple.com/us/album/${encodeURIComponent(album.appleId)}` : '';
+            const amazonAlbumUrl =
+              album.amazonId && /^B0[A-Z0-9]{8}$/i.test(String(album.amazonId))
+                ? `https://music.amazon.com/albums/${encodeURIComponent(album.amazonId)}`
+                : '';
+            const youtubeAlbumUrl = album.youtubeId
+              ? `https://music.youtube.com/playlist?list=${encodeURIComponent(album.youtubeId)}`
+              : '';
             return `
               <article class="card">
                 <div>
@@ -193,9 +203,10 @@ export function renderArtistDetailPage(slug, catalog) {
                     />
                     <div>
                       <div class="badge-row" style="margin-bottom: 0.25rem;">
-                        <span class="badge">${escapeHtml(album.year || ' Lore Era')}</span>
+                        <span class="badge">${escapeHtml(album.year || 'Lore Era')}</span>
                         <span class="badge">${escapeHtml(album.albumTypeLabel || 'Album')}</span>
                         <span class="badge">${Number(album.totalTracksCount || 0)} Tracks</span>
+                        ${album.upc ? `<span class="badge">UPC: ${escapeHtml(album.upc)}</span>` : ''}
                       </div>
                       <h3 style="margin: 0 0 0.2rem; font-size: 1.1rem;">${escapeHtml(album.title)}</h3>
                       ${
@@ -213,6 +224,26 @@ export function renderArtistDetailPage(slug, catalog) {
                   <a href="${escapeHtml(listeningRoomAlbumUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                     🎧 Stream &amp; Lyrics in Listening Room ↗
                   </a>
+                  ${
+                    spotifyAlbumUrl
+                      ? `<a href="${escapeHtml(spotifyAlbumUrl)}" class="btn" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" target="_blank" rel="noopener noreferrer">🟢 Spotify ↗</a>`
+                      : ''
+                  }
+                  ${
+                    appleAlbumUrl
+                      ? `<a href="${escapeHtml(appleAlbumUrl)}" class="btn" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" target="_blank" rel="noopener noreferrer">🍎 Apple Music ↗</a>`
+                      : ''
+                  }
+                  ${
+                    amazonAlbumUrl
+                      ? `<a href="${escapeHtml(amazonAlbumUrl)}" class="btn" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" target="_blank" rel="noopener noreferrer">🛒 Amazon Music ↗</a>`
+                      : ''
+                  }
+                  ${
+                    youtubeAlbumUrl
+                      ? `<a href="${escapeHtml(youtubeAlbumUrl)}" class="btn" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" target="_blank" rel="noopener noreferrer">▶️ YouTube Music ↗</a>`
+                      : ''
+                  }
                   ${
                     album.freeArchiveUrl
                       ? `<a href="${escapeHtml(album.freeArchiveUrl)}" class="btn btn-emerald" download target="_blank" rel="noopener noreferrer">⬇ Free 128kbps MP3 (.zip)</a>`
@@ -273,6 +304,9 @@ export function renderArtistDetailPage(slug, catalog) {
             ? `<a href="${escapeHtml(artist.secondaryBookUrl)}" class="btn" target="_blank" rel="noopener noreferrer">📖 ${escapeHtml(artist.secondaryBookTitle)} ↗</a>`
             : ''
         }
+        <a href="/dsp-verification/${escapeHtml(artist.slug)}" class="btn">
+          🔍 Official DSP &amp; Rights Verification →
+        </a>
       </div>
     </section>
 
@@ -310,11 +344,26 @@ export function renderArtistDetailPage(slug, catalog) {
     </section>
   `;
 
-  // Build Schema.org `sameAs` cross-property URLs and `subjectOf` companion book links
-  // so search engines connect the band's dossier, Listening Room profile, and novels.
-  const artistSameAs = [artist.listeningRoomUrl];
+  // Build Schema.org `sameAs` cross-property & official DSP profile URLs so automated
+  // DSP crawlers and search engines verify bidirectional domain-to-artist ownership.
+  const artistSameAs = [artist.listeningRoomUrl, `https://engineroom.raggiesoft.com/dsp-verification/${slug}`];
   if (slug === 'the-stardust-engine') {
-    artistSameAs.push('https://stardust.raggiesoft.com');
+    artistSameAs.push(
+      'https://stardust.raggiesoft.com',
+      'https://thestardustengine.com',
+      'https://open.spotify.com/artist/7Lr6o5qOo1OgVQGumUjFFT',
+      'https://music.apple.com/us/artist/the-stardust-engine/1889194363'
+    );
+  } else if (slug === 'fractured-prisms') {
+    artistSameAs.push('https://fracturedprisms.com');
+  }
+  for (const al of artistAlbums) {
+    if (al.spotifyId) artistSameAs.push(`https://open.spotify.com/album/${al.spotifyId}`);
+    if (al.appleId) artistSameAs.push(`https://music.apple.com/us/album/${al.appleId}`);
+    if (al.amazonId && /^B0[A-Z0-9]{8}$/i.test(String(al.amazonId))) {
+      artistSameAs.push(`https://music.amazon.com/albums/${al.amazonId}`);
+    }
+    if (al.youtubeId) artistSameAs.push(`https://music.youtube.com/playlist?list=${al.youtubeId}`);
   }
   const artistSubjectOf = [];
   if (artist.bookReaderUrl) {
@@ -469,9 +518,29 @@ export function renderCommercialLicensingPage() {
  * @param {any} masterCatalog
  * @returns {string}
  */
-export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug = '') {
-  // Defensive normalization: ensure `flatTracks` is always an Array before iterating.
+/**
+ * Resolves the authoritative version-qualified title for a recording in `master-catalog.json`
+ * (for example, distinguishing `"The Promise (Corporate Demo)"` [`QZTBA2678359`] from
+ * `"The Promise (Sabotage Demo)"` [`QZTBA2678360`] on *Neon Hearts*).
+ *
+ * @param {any} item - Raw track entry from `master-catalog.json`.
+ * @returns {string} Full version-disambiguated display title.
+ */
+export function resolveAuthoritativeTrackTitle(item) {
+  const tagged = String(item?.taggedTitle || '').trim();
+  if (tagged) return tagged;
+  const base = String(item?.trackTitle || '').trim();
+  const ver = String(item?.trackVersion || '').trim();
+  if (ver && !base.toLowerCase().includes(ver.toLowerCase())) {
+    return `${base} (${ver})`;
+  }
+  return base;
+}
+
+export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug = '', catalog = []) {
+  // Defensive normalization: ensure `allTracks` and `allAlbums` are always Arrays.
   const allTracks = Array.isArray(masterCatalog) ? masterCatalog : [];
+  const allAlbums = Array.isArray(catalog) ? catalog : [];
 
   // Authoritative 8-artist roster dictionary (build-time source of truth).
   const REGISTERED_ROSTER_NAMES = {
@@ -485,37 +554,152 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
     'firelight': 'Firelight'
   };
 
+  // Count occurrences of each era-positional `err_id` (`ERR-<Roster>-<EraYear>-<DiscTrack>`)
+  // across the full 823-track catalog so multi-album narrative years (e.g. 1997 Hard Reset
+  // vs. 1997 Forger Nation War Chest) display explicit release-scope disambiguation while
+  // retaining 100% of historical `err_id` values untouched.
+  const errIdCounts = new Map();
+  for (const t of allTracks) {
+    const code = String(t.err_id || 'ERR');
+    errIdCounts.set(code, (errIdCounts.get(code) || 0) + 1);
+  }
+
+  // Extract all commercial DSP-distributed albums (with live UPCs / store IDs) from `catalog.json`
+  // so prose summaries, static per-artist dossiers, and dynamic `?artist=` claim banners
+  // always reflect exact live UPCs and clickable Spotify / Apple / Amazon / YouTube links!
+  const dspReleases = allAlbums
+    .filter((al) => Boolean(al.upc || al.spotifyId || al.appleId))
+    .map((al) => {
+      const aSlug = String(al.artistSlug || '');
+      const alSlug = String(al.slug || '');
+      const validAmazonAsin =
+        al.amazonId && /^B0[A-Z0-9]{8}$/i.test(String(al.amazonId)) ? String(al.amazonId) : '';
+      return {
+        artistSlug: aSlug,
+        artistName: REGISTERED_ROSTER_NAMES[aSlug] || String(al.artist || ''),
+        albumSlug: alSlug,
+        albumTitle: String(al.title || ''),
+        upc: String(al.upc || ''),
+        releaseDate: String(al.datePublished || ''),
+        trackCount: Number(al.totalTracksCount || 0),
+        spotifyId: String(al.spotifyId || ''),
+        appleId: String(al.appleId || ''),
+        amazonId: validAmazonAsin,
+        youtubeId: String(al.youtubeId || ''),
+        spotifyUrl: al.spotifyId ? `https://open.spotify.com/album/${encodeURIComponent(al.spotifyId)}` : '',
+        appleUrl: al.appleId ? `https://music.apple.com/us/album/${encodeURIComponent(al.appleId)}` : '',
+        amazonUrl: validAmazonAsin ? `https://music.amazon.com/albums/${encodeURIComponent(validAmazonAsin)}` : '',
+        youtubeUrl: al.youtubeId ? `https://music.youtube.com/playlist?list=${encodeURIComponent(al.youtubeId)}` : '',
+        listeningRoomUrl: `https://music.raggiesoft.com/${encodeURIComponent(aSlug)}/${encodeURIComponent(alSlug)}`
+      };
+    });
+
+  // Look up dynamic live UPCs for Fractured Prisms and Crimson Node from `catalog.json`
+  // (preventing stale hardcoded UPC drift in the top chain-of-custody overview).
+  const carnabyRelease = dspReleases.find((r) => r.artistSlug === 'fractured-prisms' && r.albumSlug === '1983-carnaby-street');
+  const crimsonRelease = dspReleases.find((r) => r.artistSlug === 'crimson-node' && r.albumSlug === '2002-crimson-node');
+  const carnabyUpc = carnabyRelease?.upc || '825393798187';
+  const crimsonUpc = crimsonRelease?.upc || '700978540606';
+  const commercialTrackCount = allTracks.filter((t) => Boolean(String(t.albumUPC || '').trim())).length;
+
   // Optional server-authoritative static per-artist mode (`/dsp-verification/<artistSlug>`):
   // If `preselectedArtistSlug` is a registered roster key, pre-render the Artist Direct
-  // Claim Callout and pre-filter rows right in static HTML at compile time (zero JS required!).
+  // Claim Callout, live DSP releases table, and pre-filtered track rows at compile time!
   const staticArtistName = preselectedArtistSlug ? REGISTERED_ROSTER_NAMES[preselectedArtistSlug] || '' : '';
   const flatTracks = staticArtistName
     ? allTracks.filter((t) => String(t.artistSlug || '') === preselectedArtistSlug)
     : allTracks;
+  const staticArtistDspReleases = staticArtistName
+    ? dspReleases.filter((r) => r.artistSlug === preselectedArtistSlug)
+    : [];
   let rowsHtml = '';
   let totalTracks = allTracks.length;
   let shownTracks = flatTracks.length;
 
+  // Pre-render the static per-artist Live DSP Releases table for `/dsp-verification/<artistSlug>`
+  // (also hydrated dynamically via pure DOM nodes in `err-client.js` when visiting `?artist=<slug>`).
+  const renderStaticDspReleasesHtml = (releases, artistDisplay) => {
+    if (!artistDisplay) return '';
+    if (releases.length === 0) {
+      return `<div class="card" style="padding: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);">
+        <strong>Commercial DSP Delivery Status:</strong> <em>${escapeHtml(artistDisplay)}</em> is currently distributed directly as a first-party web archive on <a href="https://music.raggiesoft.com/${encodeURIComponent(preselectedArtistSlug)}">music.raggiesoft.com</a> (registered under US ISRC Prefix <code>QTAHP</code>) with zero external commercial DSP releases delivered yet.
+      </div>`;
+    }
+    const relRows = releases
+      .map((rel) => {
+        const storeBtns = [
+          rel.spotifyUrl
+            ? `<a href="${escapeHtml(rel.spotifyUrl)}" class="btn" style="padding: 0.22rem 0.55rem; font-size: 0.75rem;" target="_blank" rel="noopener noreferrer">🟢 Spotify ↗</a>`
+            : '',
+          rel.appleUrl
+            ? `<a href="${escapeHtml(rel.appleUrl)}" class="btn" style="padding: 0.22rem 0.55rem; font-size: 0.75rem;" target="_blank" rel="noopener noreferrer">🍎 Apple ↗</a>`
+            : '',
+          rel.amazonUrl
+            ? `<a href="${escapeHtml(rel.amazonUrl)}" class="btn" style="padding: 0.22rem 0.55rem; font-size: 0.75rem;" target="_blank" rel="noopener noreferrer">🛒 Amazon ↗</a>`
+            : '',
+          rel.youtubeUrl
+            ? `<a href="${escapeHtml(rel.youtubeUrl)}" class="btn" style="padding: 0.22rem 0.55rem; font-size: 0.75rem;" target="_blank" rel="noopener noreferrer">▶️ YouTube ↗</a>`
+            : ''
+        ]
+          .filter(Boolean)
+          .join(' ');
+        return `<tr>
+          <td><strong>${escapeHtml(rel.albumTitle)}</strong><div style="font-size: 0.75rem; color: var(--text-secondary);">${rel.trackCount} Tracks • Released ${escapeHtml(rel.releaseDate || '2026')}</div></td>
+          <td><code>${escapeHtml(rel.upc)}</code></td>
+          <td style="font-size: 0.78rem; color: var(--text-secondary);">Songwriter: <strong>Michael P. Ragsdale</strong><br>&copy; &amp; &#8471; 2026 Engine Room Records</td>
+          <td class="no-print" style="display: flex; gap: 0.3rem; flex-wrap: wrap;">${storeBtns}</td>
+        </tr>`;
+      })
+      .join('');
+    return `<div style="margin-top: 0.85rem;">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-amber); margin-bottom: 0.4rem;">
+        Verified Live Commercial DSP Releases for ${escapeHtml(artistDisplay)} (${releases.length} ${releases.length === 1 ? 'Release' : 'Releases'})
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Release Title &amp; Date</th>
+              <th scope="col">12-Digit UPC</th>
+              <th scope="col">DSP Credits &amp; P/C-Line</th>
+              <th scope="col" class="no-print">Live Store Links</th>
+            </tr>
+          </thead>
+          <tbody>${relRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  };
+
   // Serialize an authoritative, script-safe JSON registry snapshot of `master-catalog.json`
-  // embedded in `<script id="err-dsp-trusted-registry" type="application/json">` so
-  // `err-client.js` resolves `?artist=`, `?album=`, and `?track=` exclusively against
-  // build-time catalog data (never trusting URL text, storage, or mutable DOM attributes).
-  const trustedRegistryPayload = serializeSafeJsonForScript(
-    allTracks.map((item) => ({
-      artistSlug: String(item.artistSlug || ''),
-      artistName: REGISTERED_ROSTER_NAMES[String(item.artistSlug || '')] || String(item.artistPersona || ''),
-      albumSlug: String(item.albumSlug || ''),
-      albumTitle: String(item.albumTitle || ''),
-      trackSlug: String(item.trackSlug || ''),
-      trackTitle: String(item.trackTitle || ''),
-      errId: String(item.err_id || 'ERR'),
-      isrc: String(item.isrc || 'Pending'),
-      upc: String(item.albumUPC || 'N/A'),
-      distributor: String(item.distributor || 'DistroKid'),
-      clearance: String(item.aiClearance || 'Suno Commercial Pro Plan'),
-      releaseDate: String(item.realReleaseDate || '')
-    }))
-  );
+  // + live `dspReleases` embedded in `<script id="err-dsp-trusted-registry" type="application/json">`.
+  const trustedRegistryPayload = serializeSafeJsonForScript({
+    tracks: allTracks.map((item) => {
+      const aSlug = String(item.artistSlug || '');
+      const alSlug = String(item.albumSlug || '');
+      const trSlug = String(item.trackSlug || '');
+      const errCode = String(item.err_id || 'ERR');
+      return {
+        entryKey: `${aSlug}/${alSlug}/${trSlug}`,
+        artistSlug: aSlug,
+        artistName: REGISTERED_ROSTER_NAMES[aSlug] || String(item.artistPersona || ''),
+        albumSlug: alSlug,
+        albumTitle: String(item.albumTitle || ''),
+        trackSlug: trSlug,
+        trackTitle: resolveAuthoritativeTrackTitle(item),
+        baseTitle: String(item.trackTitle || ''),
+        trackVersion: String(item.trackVersion || ''),
+        errId: errCode,
+        errIdShared: (errIdCounts.get(errCode) || 0) > 1,
+        isrc: String(item.isrc || 'Pending'),
+        upc: String(item.albumUPC || ''),
+        distributor: String(item.distributor || 'DistroKid'),
+        clearance: String(item.aiClearance || 'Suno Commercial Pro Plan'),
+        releaseDate: String(item.realReleaseDate || '')
+      };
+    }),
+    dspReleases
+  });
 
   /**
    * Converts a `master-catalog.json` `trackSlug` (e.g. `1-01-the-hollow-square.mp3`)
@@ -544,29 +728,60 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
     const artistSlug = String(item.artistSlug || '');
     const albumSlug = String(item.albumSlug || '');
     const trackSlug = String(item.trackSlug || '');
+    const entryKey = `${artistSlug}/${albumSlug}/${trackSlug}`;
+    const errCode = String(item.err_id || 'ERR');
+    const isSharedErrId = (errIdCounts.get(errCode) || 0) > 1;
+    const displayTitle = resolveAuthoritativeTrackTitle(item);
+    const trackVersion = String(item.trackVersion || '').trim();
+    const rawIsrc = String(item.isrc || '').trim();
+    const hasAssignedIsrc = Boolean(rawIsrc && rawIsrc !== 'Pending');
+    const rawUpc = String(item.albumUPC || '').trim();
+    const hasCommercialUpc = Boolean(rawUpc);
     const canonicalSongSlug = toCanonicalSongSlug(trackSlug);
     const listeningRoomUrl = `https://music.raggiesoft.com/${encodeURIComponent(artistSlug)}/${encodeURIComponent(albumSlug)}/${encodeURIComponent(canonicalSongSlug)}`;
     const affidavitUrl = `/dsp-verification?artist=${encodeURIComponent(artistSlug)}&album=${encodeURIComponent(albumSlug)}&track=${encodeURIComponent(trackSlug)}`;
+    const errDecoderHref = isSharedErrId
+      ? `/isrc?code=${encodeURIComponent(errCode)}&album=${encodeURIComponent(albumSlug)}&track=${encodeURIComponent(trackSlug)}`
+      : `/isrc?code=${encodeURIComponent(errCode)}`;
     rowsHtml += `
       <tr
+        data-entry-key="${escapeHtml(entryKey)}"
         data-artist="${escapeHtml(artistSlug)}"
         data-artist-name="${escapeHtml(item.artistPersona || '')}"
         data-album="${escapeHtml(albumSlug)}"
         data-album-title="${escapeHtml(item.albumTitle || '')}"
         data-track="${escapeHtml(trackSlug)}"
-        data-track-title="${escapeHtml(item.trackTitle || '')}"
-        data-err-id="${escapeHtml(item.err_id || 'ERR')}"
-        data-isrc="${escapeHtml(item.isrc || 'Pending')}"
-        data-upc="${escapeHtml(item.albumUPC || 'N/A')}"
+        data-track-title="${escapeHtml(displayTitle)}"
+        data-track-version="${escapeHtml(trackVersion)}"
+        data-err-id="${escapeHtml(errCode)}"
+        data-isrc="${escapeHtml(hasAssignedIsrc ? rawIsrc : 'Pending')}"
+        data-upc="${escapeHtml(rawUpc || 'Web-Only Archive')}"
+        data-has-upc="${hasCommercialUpc ? 'true' : 'false'}"
         data-distributor="${escapeHtml(item.distributor || 'DistroKid')}"
         data-clearance="${escapeHtml(item.aiClearance || 'Suno Commercial Pro Plan')}"
         data-release-date="${escapeHtml(item.realReleaseDate || '')}"
       >
-        <td><a href="/isrc?code=${encodeURIComponent(item.err_id || '')}" title="Inspect ERR Catalog Number ${escapeHtml(item.err_id || 'ERR')} in the ISRC &amp; Catalog Decoder" style="text-decoration: none;"><code style="color: var(--accent-primary);">${escapeHtml(item.err_id || 'ERR')}</code></a></td>
-        <td><a href="/isrc?code=${encodeURIComponent(item.isrc || '')}" title="Inspect ISRC ${escapeHtml(item.isrc || 'Pending')} in the ISRC &amp; Catalog Decoder" style="text-decoration: none;"><code style="color: var(--accent-amber); font-weight: 700;">${escapeHtml(item.isrc || 'Pending')}</code></a></td>
         <td>
-          <strong><a href="${escapeHtml(affidavitUrl)}" style="color: var(--accent-primary); text-decoration: none;">${escapeHtml(item.trackTitle || '')}</a></strong>
-          <div style="font-size: 0.78rem; color: var(--text-secondary);">UPC: <code>${escapeHtml(item.albumUPC || 'N/A')}</code> • ${escapeHtml(item.realReleaseDate || '')}</div>
+          <a href="${escapeHtml(errDecoderHref)}" title="Inspect Catalog Number ${escapeHtml(errCode)} (${escapeHtml(entryKey)}) in the ISRC &amp; Catalog Decoder" style="text-decoration: none;"><code style="color: var(--accent-primary);">${escapeHtml(errCode)}</code></a>
+          ${
+            isSharedErrId
+              ? `<div style="font-size: 0.68rem; color: var(--text-muted); font-family: monospace; margin-top: 0.15rem;" title="Release-scoped positional ERR-ID disambiguated by album slug">${escapeHtml(albumSlug)}</div>`
+              : ''
+          }
+        </td>
+        <td>${
+          hasAssignedIsrc
+            ? `<a href="/isrc?code=${encodeURIComponent(rawIsrc)}" title="Inspect ISRC ${escapeHtml(rawIsrc)} in the ISRC &amp; Catalog Decoder" style="text-decoration: none;"><code style="color: var(--accent-amber); font-weight: 700;">${escapeHtml(rawIsrc)}</code></a>`
+            : `<span style="color: var(--text-muted); font-size: 0.8rem;" title="First-party web archive recording — ISRC minted prior to commercial DSP delivery">Pending</span>`
+        }</td>
+        <td>
+          <strong><a href="${escapeHtml(affidavitUrl)}" style="color: var(--accent-primary); text-decoration: none;">${escapeHtml(displayTitle)}</a></strong>
+          ${trackVersion ? ` <span class="badge" style="font-size: 0.68rem; padding: 0.12rem 0.42rem;">${escapeHtml(trackVersion)}</span>` : ''}
+          <div style="font-size: 0.78rem; color: var(--text-secondary);">${
+            hasCommercialUpc
+              ? `UPC: <code>${escapeHtml(rawUpc)}</code>`
+              : `<span class="badge" style="font-size: 0.68rem; padding: 0.1rem 0.4rem;">Web-Only Archive (Non-DSP)</span>`
+          } • ${escapeHtml(item.realReleaseDate || '')}</div>
         </td>
         <td>
           <a href="/dsp-verification?artist=${encodeURIComponent(artistSlug)}" style="color: var(--text-primary); font-weight: 600; text-decoration: none;">${escapeHtml(item.artistPersona || '')}</a>
@@ -640,14 +855,15 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
             <div style="color: var(--text-secondary);">Michael P. Ragsdale (Sole Proprietor)<br><a href="mailto:dsp.operations@engineroom-records.com">dsp.operations@engineroom-records.com</a></div>
           </div>
           <div class="card" style="padding: 0.85rem;">
-            <strong>Record Imprint</strong>
-            <div style="color: var(--text-secondary);">Engine Room Records (Real-World Brand)<br><a href="https://engineroom-records.com/">engineroom-records.com</a> / <a href="https://engineroom.raggiesoft.com">engineroom.raggiesoft.com</a></div>
+            <strong>Record Imprint &amp; Verified Domains</strong>
+            <div style="color: var(--text-secondary);">Engine Room Records (Real-World Brand)<br><a href="https://engineroom-records.com/">engineroom-records.com</a> • <a href="https://raggiesoft.com">*.raggiesoft.com</a> • <a href="https://thestardustengine.com">thestardustengine.com</a> • <a href="https://fracturedprisms.com">fracturedprisms.com</a> • <a href="https://michaelpragsdale.com">michaelpragsdale.com</a></div>
           </div>
           <div class="card" style="padding: 0.85rem;">
             <strong>US ISRC Agency &amp; Distribution</strong>
             <div style="color: var(--text-secondary);">US ISRC Prefix: <a href="/isrc"><code>QTAHP</code> (Reg. ID <code>185611</code>)</a><br>DistroKid (Sole Authorized Distributor) • 100% Master &amp; Publishing</div>
           </div>
         </div>
+        <div id="dsp-artist-releases-box">${renderStaticDspReleasesHtml(staticArtistDspReleases, staticArtistName)}</div>
       </div>
     </section>
 
@@ -671,12 +887,12 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
       <div class="callout-box card-accent-emerald">
         <h2 id="affidavit-heading" style="font-size: 1.2rem; margin-bottom: 0.5rem;">Official Chain-of-Custody &amp; Dual Timelines Statement for Content Review Teams</h2>
         <ul style="margin: 0; padding-left: 1.3rem; font-size: 0.9rem; color: var(--text-secondary); display: grid; gap: 0.45rem;">
-          <li><strong>Real-World Owner &amp; Claimant:</strong> Michael P. Ragsdale (<a href="https://engineroom-records.com/">https://engineroom-records.com</a> / <a href="https://raggiesoft.com">https://raggiesoft.com</a> / <a href="https://michaelpragsdale.com">https://michaelpragsdale.com</a>) • Official DistroKid &amp; DSP Operations Contact: <a href="mailto:dsp.operations@engineroom-records.com">dsp.operations@engineroom-records.com</a></li>
-          <li><strong>Sole Authorized Distributor (DistroKid) &amp; Active DSP Roster Verification:</strong> The <strong>DistroKid</strong> account registered to <strong>Michael Ragsdale</strong> (<code>dsp.operations@engineroom-records.com</code>) is the sole entity authorized by the copyright owner to claim, administer, and distribute all 8 Engine Room Records artist profiles to DSPs—including all 5 roster artists with active DSP profiles: (1) <strong>The Stardust Engine</strong> (Spotify Artist ID <code>7Lr6o5qOo1OgVQGumUjFFT</code> • Apple Music ID <code>1889194363</code> • <a href="https://thestardustengine.com">thestardustengine.com</a>); (2) <strong>The Paper Wall</strong> (Spotify Album IDs <code>3AXeGI3wpwpBjfpm1Ansnr</code>, <code>5A9hnaTMfrF7p99uyAR5AG</code>, <code>5N0GMm7fd7cPms8jqlYh6M</code>, <code>5lxSx8MezosR2RUNyBQAgB</code>, <code>7GyxW6QnkarySeooPmEkCs</code>); (3) <strong>Fractured Prisms</strong> (Spotify Album ID <code>4G2HvFggcDQf4q3vomSHH6</code> • Apple Music ID <code>1895041529</code> • UPC <code>825324041559</code> • <a href="https://fracturedprisms.com">fracturedprisms.com</a>); (4) <strong>Crimson Node</strong> (Spotify Album ID <code>448KLGl3955P1ywJXhTmII</code> • Apple Music ID <code>6809679637</code> • UPC <code>700299546240</code>); and (5) <strong>Mana Canvas</strong> (<em>Runebreaker</em> — Spotify Album ID <code>3NmbtTmm70oBp5oIR8kFZG</code> • Apple Music ID <code>6821775434</code> • Amazon Music ID <code>B0HMPHJB3C</code> • UPC <code>700521520499</code> • ISRCs <code>QTA7V2622545</code>–<code>QTA7V2622568</code>)—as well as <strong>Firelight</strong>, <strong>The Arctic Symphony Project</strong>, and <strong>The Hoshizora Ensemble</strong>.</li>
-          <li><strong>Official US ISRC Agency Registrant Allocation (<a href="/isrc">Read Full QTAHP ISRC Architecture &amp; Registry →</a>):</strong> Registrant Name: <strong>Michael Ragsdale</strong> • Registrant ID: <code>185611</code> • Allocated US ISRC Prefix: <strong><a href="/isrc"><code>QTAHP</code></a></strong> (Allocated <code>2026-10-20 02:02:28 UTC</code> via <a href="https://usisrc.org" target="_blank" rel="noopener noreferrer">US ISRC Agency</a> to <code>dsp.operations@engineroom-records.com</code>). Direct first-party recordings mint sequential ISRCs under <code>QTAHP26xxxxx</code> alongside legacy aggregator-assigned <code>QZW...</code> / <code>QZR...</code> / <code>QTA7V...</code> / <code>QTAEZ...</code> ISRCs.</li>
+          <li><strong>Real-World Owner, Claimant &amp; Authorized Domain Matrix:</strong> Michael P. Ragsdale (<a href="https://engineroom-records.com/">engineroom-records.com</a> / <a href="https://engineroom.raggiesoft.com">engineroom.raggiesoft.com</a> / <a href="https://raggiesoft.com">raggiesoft.com</a> / <a href="https://thestardustengine.com">thestardustengine.com</a> / <a href="https://fracturedprisms.com">fracturedprisms.com</a> / <a href="https://michaelpragsdale.com">michaelpragsdale.com</a>) • Official DistroKid &amp; DSP Operations Contact: <a href="mailto:dsp.operations@engineroom-records.com">dsp.operations@engineroom-records.com</a> (accounts authenticated under <code>@engineroom-records.com</code>, <code>@raggiesoft.com</code>, or <code>@michaelpragsdale.com</code> all belong directly to Michael P. Ragsdale).</li>
+          <li data-multi-artist-roster-note="true"><strong>Sole Authorized Distributor (DistroKid) &amp; Active DSP Roster Verification (${dspReleases.length} Live DSP Releases):</strong> The <strong>DistroKid</strong> account registered to <strong>Michael Ragsdale</strong> (<code>dsp.operations@engineroom-records.com</code>) is the sole entity authorized by the copyright owner to claim, administer, and distribute all 8 Engine Room Records artist profiles to DSPs—including all 5 roster artists with active DSP profiles: (1) <strong>The Stardust Engine</strong> (Spotify Artist ID <code>7Lr6o5qOo1OgVQGumUjFFT</code> • Apple Music ID <code>1889194363</code> • <a href="https://thestardustengine.com">thestardustengine.com</a>); (2) <strong>The Paper Wall</strong> (Spotify Album IDs <code>3AXeGI3wpwpBjfpm1Ansnr</code>, <code>5A9hnaTMfrF7p99uyAR5AG</code>, <code>5N0GMm7fd7cPms8jqlYh6M</code>, <code>5lxSx8MezosR2RUNyBQAgB</code>, <code>7GyxW6QnkarySeooPmEkCs</code>); (3) <strong>Fractured Prisms</strong> (<em>Carnaby Street</em> — Spotify Album ID <code>4G2HvFggcDQf4q3vomSHH6</code> • Apple Music ID <code>1895041529</code> • Amazon Music ID <code>B0GXQPCTM6</code> • UPC <code>${escapeHtml(carnabyUpc)}</code> • <a href="https://fracturedprisms.com">fracturedprisms.com</a>); (4) <strong>Crimson Node</strong> (<em>Crimson Node</em> — Spotify Album ID <code>448KLGl3955P1ywJXhTmII</code> • Apple Music ID <code>6809679637</code> • UPC <code>${escapeHtml(crimsonUpc)}</code>); and (5) <strong>Mana Canvas</strong> (<em>Runebreaker</em> — Spotify Album ID <code>3NmbtTmm70oBp5oIR8kFZG</code> • Apple Music ID <code>6821775434</code> • Amazon Music ID <code>B0HMPHJB3C</code> • UPC <code>700521520499</code> • 23 DistroKid-assigned ISRCs within <code>QTA7V2622545</code>–<code>QTA7V2622568</code>, with <code>QTA7V2622563</code> unallocated in aggregator pool)—as well as <strong>Firelight</strong>, <strong>The Arctic Symphony Project</strong>, and <strong>The Hoshizora Ensemble</strong>.</li>
+          <li><strong>Official US ISRC Agency Registrant Allocation &amp; Identifier Hierarchy (<a href="/isrc">Read Full QTAHP ISRC Architecture &amp; Registry →</a>):</strong> Registrant Name: <strong>Michael Ragsdale</strong> • Registrant ID: <code>185611</code> • Allocated US ISRC Prefix: <strong><a href="/isrc"><code>QTAHP</code></a></strong> (Allocated <code>2026-10-20 02:02:28 UTC</code> via <a href="https://usisrc.org" target="_blank" rel="noopener noreferrer">US ISRC Agency</a> to <code>dsp.operations@engineroom-records.com</code>). Direct first-party recordings mint sequential ISRCs under <code>QTAHP26xxxxx</code> alongside preserved aggregator-assigned <code>QZW...</code> / <code>QZR...</code> / <code>QZT...</code> / <code>QTA7V...</code> / <code>QTA7X...</code> / <code>QTAEZ...</code> ISRCs. Catalog codes formatted as <code>ERR-&lt;Roster&gt;-&lt;EraYear&gt;-&lt;DiscTrack&gt;</code> are release-era positional identifiers retained 1:1 with embedded audio tags, while each individual catalog entry is globally uniquely keyed by its 12-character <strong>ISRC</strong> and <strong>Composite Entry Key</strong> (<code>&lt;artistSlug&gt;/&lt;albumSlug&gt;/&lt;trackSlug&gt;</code>).</li>
           <li><strong>Record Imprint Name:</strong> Engine Room Records (Real-world brand name; <em>Engine Room Records, LLC</em> is strictly a work of fiction).</li>
           <li><strong>Dual Timelines Policy (1976–2016 Lore Eras vs. 2026 Real-World Production):</strong> Historical dates displayed in album URLs and narrative descriptions (e.g., <strong>2001</strong> for <em>Midnight Drivers</em> and <strong>2011</strong> for <em>Starfield Calibration</em>) represent fictional <strong>In-Universe Narrative Lore Eras</strong> within the Ocean View Archives Rock Opera universe. <strong>100% of all sound recordings, lyrics, melodies, and masters were created and produced in 2026</strong> by Michael P. Ragsdale.</li>
-          <li><strong>First-Party Remaster Chain of Custody (<em>&ldquo;The Horizon Line&rdquo;</em> • DistroKid Ref: Z0MB5RT4):</strong> (1) Michael P. Ragsdale&rsquo;s original song <strong>&ldquo;The Horizon Line&rdquo;</strong> on <em>Midnight Drivers</em> (<code>ERR-001-2001-105</code>, DistroKid ISRC <code>QZWFW2601360</code>, UPC <code>825324114857</code>) came first, released via DistroKid on <strong>2026-05-01</strong>. (2) A third-party artist (<code>coffeeandpop</code>) subsequently released an independent Suno AI generation titled <em>&ldquo;Horizon Line&rdquo;</em> on <strong>2026-06-23</strong> (UPC <code>882518230267</code>) that shares only the common song title and Suno&rsquo;s synthesized female vocal model. (3) Track 13 on <em>Starfield Calibration</em> (<strong>&ldquo;The Horizon Line [Cosmic Tidal Lock Mix]&rdquo;</strong>, <code>ERR-001-2011-113</code>, DistroKid ISRC <code>QTAEZ2618251</code>, UPC <code>700299965607</code>, uploaded <strong>2026-10-17</strong>) is a 100% first-party studio remaster of Michael P. Ragsdale&rsquo;s own May 1, 2026 song (<code>ISRC: QZWFW2601360</code>); neither artist sampled or copied from the other.</li>
+          <li data-stardust-only-note="true"${staticArtistName && preselectedArtistSlug !== 'the-stardust-engine' ? ' style="display: none;"' : ''}><strong>First-Party Remaster Chain of Custody (<em>&ldquo;The Horizon Line&rdquo;</em> • DistroKid Ref: Z0MB5RT4):</strong> (1) Michael P. Ragsdale&rsquo;s original song <strong>&ldquo;The Horizon Line&rdquo;</strong> on <em>Midnight Drivers</em> (<code>ERR-001-2001-105</code>, DistroKid ISRC <code>QZWFW2601360</code>, UPC <code>825324114857</code>) came first, released via DistroKid on <strong>2026-05-01</strong>. (2) A third-party artist (<code>coffeeandpop</code>) subsequently released an independent Suno AI generation titled <em>&ldquo;Horizon Line&rdquo;</em> on <strong>2026-06-23</strong> (UPC <code>882518230267</code>) that shares only the common song title and Suno&rsquo;s synthesized female vocal model. (3) Track 13 on <em>Starfield Calibration</em> (<strong>&ldquo;The Horizon Line [Cosmic Tidal Lock Mix]&rdquo;</strong>, <code>ERR-001-2011-113</code>, DistroKid ISRC <code>QTAEZ2618251</code>, UPC <code>700299965607</code>, uploaded <strong>2026-10-17</strong>) is a 100% first-party studio remaster of Michael P. Ragsdale&rsquo;s own May 1, 2026 song (<code>ISRC: QZWFW2601360</code>); neither artist sampled or copied from the other.</li>
           <li><strong>Commercial AI Generation Clearance:</strong> All audio tracks are produced using Michael P. Ragsdale's paid commercial Suno Studio subscription with full commercial distribution rights assigned to the subscriber under Suno's Terms of Service, with zero third-party samples or stems.</li>
           <li><strong>Fictitious Band &amp; Narrative Disclosure:</strong> All band names (<em>The Stardust Engine</em>, <em>Fractured Prisms</em>, <em>The Paper Wall</em>, <em>The Arctic Symphony Project</em>, <em>Crimson Node</em>, <em>Mana Canvas</em>, <em>The Hoshizora Ensemble</em>, and <em>Firelight</em>) and character biographies are original works of fiction created by Michael P. Ragsdale.</li>
         </ul>
@@ -698,19 +914,25 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
       <div class="section-header">
         <span class="eyebrow">Master Catalog • Filterable by Artist, Album, or Song</span>
         <h2 id="ledger-heading">Registered Catalog &amp; ISRC Ledger (<span id="dsp-visible-count">${shownTracks}</span> of ${totalTracks} Tracks)</h2>
-        <div class="no-print" style="margin-top: 0.75rem;">
-          <label for="dsp-search" style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 0.35rem;">
-            Filter by ISRC, UPC, ERR-ID, Track Title, Artist, or Album:
+        <div class="no-print" style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end;">
+          <div style="flex: 1 1 340px; max-width: 560px;">
+            <label for="dsp-search" style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 0.35rem;">
+              Filter by ISRC, UPC, ERR-ID, Track Title, Version, Artist, or Album:
+            </label>
+            <input
+              type="search"
+              id="dsp-search"
+              maxlength="120"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. QTAHP2600001, QZTBA2678359, Corporate Demo, Fractured Prisms..."
+              style="width: 100%; padding: 0.55rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);"
+            />
+          </div>
+          <label for="dsp-commercial-only-toggle" class="btn" style="cursor: pointer; margin: 0; padding: 0.52rem 0.85rem; font-size: 0.82rem; user-select: none;">
+            <input type="checkbox" id="dsp-commercial-only-toggle" style="margin: 0;" />
+            <span>Commercial DSP Releases Only (${dspReleases.length} Albums / ${commercialTrackCount} Tracks with UPC)</span>
           </label>
-          <input
-            type="search"
-            id="dsp-search"
-            maxlength="120"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="e.g. QTAHP2600001, QZRP52580801, Escape Velocity, Fractured Prisms..."
-            style="width: 100%; max-width: 560px; padding: 0.55rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);"
-          />
         </div>
       </div>
 
@@ -742,7 +964,20 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
       ? `Official DSP artist claim, ISRC registry, and chain-of-custody verification for ${staticArtistName} (Michael P. Ragsdale / Engine Room Records).`
       : 'Official administrative portal for DSP identity, ISRC registry, and chain-of-custody verification for Engine Room Records.',
     canonicalPath: '/dsp-verification',
+    pagePath: staticArtistName ? `/dsp-verification/${preselectedArtistSlug}` : '/dsp-verification',
+    htmlAttrs: staticArtistName ? `data-dsp-scoped-artist="${escapeHtml(preselectedArtistSlug)}"` : '',
     noindex: Boolean(staticArtistName),
+    webPageAbout: staticArtistName
+      ? {
+          '@type': 'MusicGroup',
+          '@id': `https://music.raggiesoft.com/${preselectedArtistSlug}#artist`,
+          name: staticArtistName,
+          url:
+            preselectedArtistSlug === 'the-stardust-engine'
+              ? 'https://stardust.raggiesoft.com'
+              : `https://engineroom.raggiesoft.com/artists/${preselectedArtistSlug}`
+        }
+      : null,
     bodyHtml
   });
 }
@@ -790,10 +1025,12 @@ export function renderIsrcExplainerPage(masterCatalog) {
   // Security tip: `.replace(/</g, '\\u003c')` escapes `<` as a JSON Unicode escape so a
   // track title containing `</script>` could never prematurely close the `<script>` tag!
   const decoderPayload = flatTracks.map((t) => ({
+    entryKey: `${String(t.artistSlug || '')}/${String(t.albumSlug || '')}/${String(t.trackSlug || '')}`,
     err_id: String(t.err_id || ''),
     isrc: String(t.isrc || ''),
     upc: String(t.albumUPC || ''),
-    title: String(t.taggedTitle || t.trackTitle || ''),
+    title: resolveAuthoritativeTrackTitle(t),
+    version: String(t.trackVersion || ''),
     album: String(t.albumTitle || ''),
     artist: String(t.artistPersona || ''),
     artistSlug: String(t.artistSlug || ''),

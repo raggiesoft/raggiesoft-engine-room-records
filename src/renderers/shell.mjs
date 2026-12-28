@@ -101,10 +101,13 @@ export function renderDocumentShell({
   title,
   description,
   canonicalPath = '/',
+  pagePath = '',
+  htmlAttrs = '',
   ogImage = 'https://assets.raggiesoft.com/engine-room-records/images/og/engine-room-og.jpg',
   ogType = 'website',
   noindex = false,
   extraJsonLd = [],
+  webPageAbout = null,
   bodyHtml
 }) {
   // Clamp `title` to 60 chars and `description` to 155 chars using `.slice(0, N)`
@@ -122,9 +125,12 @@ export function renderDocumentShell({
   // Error pages (`/404`) should NOT emit a canonical link pointing to `/404`.
   const isErrorPage = canonicalPath === '/404';
 
-  // Build the full production URL. For the home page (`'/'`), omit the trailing
-  // slash (`https://engineroom.raggiesoft.com`) to match `trailingSlash: 'never'`.
+  // Build the full production canonical URL (for `<link rel="canonical">`) and the
+  // actual document `pageUrl` (for `WebPage` JSON-LD `@id`/`url`, which differs from
+  // `canonicalUrl` on `noindex` per-artist verification views like `/dsp-verification/fractured-prisms`).
   const canonicalUrl = `https://engineroom.raggiesoft.com${canonicalPath === '/' ? '' : canonicalPath}`;
+  const effectivePagePath = pagePath || canonicalPath;
+  const pageUrl = `https://engineroom.raggiesoft.com${effectivePagePath === '/' ? '' : effectivePagePath}`;
 
   // Conditionally emit a `noindex, follow` meta directive on archival duplicate/404 pages
   // so search engines follow links on the page without indexing it as a primary search result.
@@ -181,7 +187,7 @@ export function renderDocumentShell({
   // 5. Global footer: Enforces the Real-World Imprint vs. Fictitious In-Universe LLC
   //    disclosure, Closed Submission Policy, and CC BY-SA 4.0 / MIT licensing notices.
   return `<!doctype html>
-<html lang="en-US" data-bs-theme="dark">
+<html lang="en-US" data-bs-theme="dark"${htmlAttrs ? ` ${htmlAttrs}` : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -245,8 +251,8 @@ export function renderDocumentShell({
         },
         {
           '@type': 'WebPage',
-          '@id': `${canonicalUrl}#webpage`,
-          url: canonicalUrl,
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
           name: title,
           description: description,
           isPartOf: { '@id': 'https://engineroom.raggiesoft.com/#website' },
@@ -254,6 +260,7 @@ export function renderDocumentShell({
             '@type': 'ImageObject',
             url: ogImage
           },
+          ...(webPageAbout ? { about: webPageAbout } : {}),
           license: 'https://creativecommons.org/licenses/by-sa/4.0/'
         },
         ...(Array.isArray(extraJsonLd) ? extraJsonLd : [])
@@ -267,7 +274,7 @@ export function renderDocumentShell({
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/fonts/phosphor/phosphor.min.css" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-logo.css" />
-    <link rel="stylesheet" href="/assets/err-main.css?v=20261227a" />
+    <link rel="stylesheet" href="/assets/err-main.css?v=20261227b" />
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214b" />
     <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6 — configured externally in /assets/err-head.js for strict zero-'unsafe-inline' CSP) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
@@ -433,7 +440,7 @@ export function renderDocumentShell({
       </div>
     </footer>
 
-    <script src="/assets/err-client.js?v=20261227a" defer></script>
+    <script src="/assets/err-client.js?v=20261227b" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261216a" defer></script>
   </body>
 </html>`;
