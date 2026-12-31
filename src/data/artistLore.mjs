@@ -23,7 +23,7 @@
  *     `MusicGroup` JSON-LD structured data for search engines).
  *
  * Cross-Property Routing Rules:
- *   - Music playback & lyrics ALWAYS link to The Listening Room
+ *   - Music playback & lyrics ALWAYS link to RaggieSoft Engine Room
  *     (`https://music.raggiesoft.com/<slug>`).
  *   - Companion novels ALWAYS link to RaggieSoft Book Reader
  *     (`https://books.raggiesoft.com/<book>`).
@@ -465,7 +465,7 @@ export const ARTIST_LORE_PROFILES = {
       },
       {
         title: 'Companion Literary Saga: The Silver Gauntlet of Aethel',
-        body: 'Every movement of Firelight\'s soundtrack score pairs directly with the four-era fantasy saga The Silver Gauntlet of Aethel on RaggieSoft Book Reader (books.raggiesoft.com/aethel), while all four soundtrack albums and full lyrics stream in The Listening Room at music.raggiesoft.com/firelight.'
+        body: 'Every movement of Firelight\'s soundtrack score pairs directly with the four-era fantasy saga The Silver Gauntlet of Aethel on RaggieSoft Book Reader (books.raggiesoft.com/aethel), while all four soundtrack albums and full lyrics stream in RaggieSoft Engine Room at music.raggiesoft.com/firelight.'
       }
     ]
   },
@@ -511,7 +511,7 @@ export const ARTIST_LORE_PROFILES = {
     lorePillars: [
       {
         title: 'Three Release Dates: 1978 (Japan) • 2002 (US Edition) • 2026 (Real-World Digital)',
-        body: 'Hoshizora no Uta: Voyages on the Seto Inland Sea carries three canonical release dates: (1) May 15, 1978—its original Japanese maritime release in Osaka for the overnight Ferry Hoshizora; (2) July 12, 2002—its United States release on Engine Room Records, LLC featuring the newly commissioned English studio translations alongside the 1978 Japanese masters; and (3) October 18, 2026—its real-world digital streaming debut on The Listening Room.'
+        body: 'Hoshizora no Uta: Voyages on the Seto Inland Sea carries three canonical release dates: (1) May 15, 1978—its original Japanese maritime release in Osaka for the overnight Ferry Hoshizora; (2) July 12, 2002—its United States release on Engine Room Records, LLC featuring the newly commissioned English studio translations alongside the 1978 Japanese masters; and (3) October 18, 2026—its real-world digital streaming debut on RaggieSoft Engine Room.'
       },
       {
         title: 'The 2001–2002 "Midnight Drivers" World Tour & The Spark for "Twin Moons"',

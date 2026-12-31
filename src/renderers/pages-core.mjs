@@ -138,7 +138,7 @@ export function renderHomePage(catalog) {
 
           <div class="btn-row">
             <a href="${escapeHtml(artist.listeningRoomUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              🎧 Listen in The Listening Room ↗
+              🎧 Listen in RaggieSoft Engine Room ↗
             </a>
             <a href="${escapeHtml(loreHref)}" class="btn">
               ${escapeHtml(loreLabel)}
@@ -163,7 +163,7 @@ export function renderHomePage(catalog) {
       </p>
       <div class="btn-row">
         <a href="https://music.raggiesoft.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          🎧 Launch The Listening Room (Stream &amp; CC BY-SA 4.0 Downloads) ↗
+          🎧 Launch RaggieSoft Engine Room (Stream &amp; CC BY-SA 4.0 Downloads) ↗
         </a>
         <a href="#pillar-1-directory" class="btn">
           1. Explore the 7 Bands ↓
@@ -183,7 +183,7 @@ export function renderHomePage(catalog) {
         <span class="eyebrow">Core Pillar 01 • Roster &amp; Genre Directory</span>
         <h2 id="pillar-1-heading">1. What Kind of Music Do I Make? (The 7 Projects)</h2>
         <p style="margin: 0; color: var(--text-secondary);">
-          Rather than forcing every genre under a single artist name, each musical style and narrative universe has its own dedicated band project. Select any project below to stream full tracks in High Quality, read synchronized lyrics, or download free <strong>CC BY-SA 4.0 MP3 archives</strong> in <a href="https://music.raggiesoft.com">The Listening Room</a>.
+          Rather than forcing every genre under a single artist name, each musical style and narrative universe has its own dedicated band project. Select any project below to stream full tracks in High Quality, read synchronized lyrics, or download free <strong>CC BY-SA 4.0 MP3 archives</strong> in <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a>.
         </p>
       </div>
       <div class="grid-2">
@@ -256,7 +256,7 @@ export function renderHomePage(catalog) {
             <span class="badge" style="margin-bottom: 0.5rem;">Real-World Reality (Non-Fiction)</span>
             <h3>Engine Room Records (Strictly NO &ldquo;LLC&rdquo;)</h3>
             <p style="font-size: 0.92rem; color: var(--text-secondary);">
-              In the real world, there is only <strong>Engine Room Records</strong>—never <em>Engine Room Records, LLC</em>. It is the sole-proprietor creative brand and record imprint under which <strong>Michael P. Ragsdale</strong> publishes his music to Spotify, Apple Music, Amazon Music, YouTube Music, and <a href="https://music.raggiesoft.com">The Listening Room</a>.
+              In the real world, there is only <strong>Engine Room Records</strong>—never <em>Engine Room Records, LLC</em>. It is the sole-proprietor creative brand and record imprint under which <strong>Michael P. Ragsdale</strong> publishes his music to Spotify, Apple Music, Amazon Music, YouTube Music, and <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a>.
             </p>
             <ul style="font-size: 0.88rem; color: var(--text-secondary); padding-left: 1.2rem;">
               <li><strong>Owner &amp; Executive Producer:</strong> Michael P. Ragsdale</li>
@@ -328,7 +328,7 @@ export function renderStudioEngineeringPage() {
       </p>
       <div class="btn-row">
         <a href="https://music.raggiesoft.com/playlists/cosmic-tidal-lock-sound" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          🎧 Hear The Cosmic Tidal Lock Sound™ in The Listening Room ↗
+          🎧 Hear The Cosmic Tidal Lock Sound™ in RaggieSoft Engine Room ↗
         </a>
         <a href="https://music.raggiesoft.com/the-stardust-engine/2011-starfield-calibration" class="btn btn-amber" target="_blank" rel="noopener noreferrer">
           🎛️ Listen to Starfield Calibration (2011 / 2026) ↗
@@ -499,7 +499,7 @@ export function renderCorporatePage(corporateStructure) {
           <span class="badge" style="margin-bottom: 0.5rem;">Layer A • Real-World Fact</span>
           <h3>Engine Room Records (Never &ldquo;LLC&rdquo;)</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            In real life, there is only <strong>Engine Room Records</strong> (strictly without &ldquo;LLC&rdquo;). It is the real-world creative brand name under which <strong>Michael P. Ragsdale</strong> distributes his original music catalog across global DSPs and <a href="https://music.raggiesoft.com">The Listening Room</a>.
+            In real life, there is only <strong>Engine Room Records</strong> (strictly without &ldquo;LLC&rdquo;). It is the real-world creative brand name under which <strong>Michael P. Ragsdale</strong> distributes his original music catalog across global DSPs and <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a>.
           </p>
           <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
             All real-world copyright, commercial Suno AI studio clearances, and ISRC assignments are held directly by Michael P. Ragsdale.

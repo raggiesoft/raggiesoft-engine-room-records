@@ -12,7 +12,7 @@
 ## Overview & Core Architecture
 
 1. **Multi-Tenant Artist Catalog (`/` & `/artists/[slug]`)**:
-   Consolidates seven musical project rosters (*The Stardust Engine*, *Fractured Prisms*, *The Paper Wall*, *The Arctic Symphony Project*, *Crimson Node*, *Mana Canvas*, and *Firelight*) under one Astro 6 static codebase, linking directly to **The Listening Room** (`https://music.raggiesoft.com`) for streaming/synchronized WebVTT lyrics and **RaggieSoft Book Reader** (`https://books.raggiesoft.com`) for companion novels.
+   Consolidates seven musical project rosters (*The Stardust Engine*, *Fractured Prisms*, *The Paper Wall*, *The Arctic Symphony Project*, *Crimson Node*, *Mana Canvas*, and *Firelight*) under one Astro 6 static codebase, linking directly to **RaggieSoft Engine Room** (`https://music.raggiesoft.com`) for streaming/synchronized WebVTT lyrics and **RaggieSoft Book Reader** (`https://books.raggiesoft.com`) for companion novels.
 2. **US ISRC (`QTAHP`) & Studio Engineering Registries (`/isrc`, `/dsp-verification`, `/studio-engineering`)**:
    Generates static US ISRC (`QTAHP`) verification tables, commercial DSP distribution ledgers, and audio production documentation from structured JSON manifests with WCAG 2.1 AA Light/Dark theming.
 3. **Real-World Imprint vs. In-Universe Lore Separation (`/corporate`)**:

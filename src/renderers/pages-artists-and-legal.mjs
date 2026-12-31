@@ -103,7 +103,7 @@ export function renderArtistsIndexPage(catalog) {
       <span class="eyebrow">Engine Room Records • Roster Directory (ERR-001 – ERR-007)</span>
       <h1 id="roster-heading">Official Artist Roster &amp; Band Lore Directory</h1>
       <p class="lead">
-        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">The Listening Room</a> for High-Quality full-track streaming, synchronized lyrics, and free <strong>CC BY-SA 4.0 MP3 downloads</strong>, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
+        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> for High-Quality full-track streaming, synchronized lyrics, and free <strong>CC BY-SA 4.0 MP3 downloads</strong>, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
       </p>
     </section>
 
@@ -253,7 +253,7 @@ export function renderArtistDetailPage(slug, catalog) {
               </article>`;
           })
           .join('\n')
-      : `<div class="callout-box"><p style="margin: 0;">Full discography streaming in <a href="${escapeHtml(artist.listeningRoomUrl)}">The Listening Room</a>.</p></div>`;
+      : `<div class="callout-box"><p style="margin: 0;">Full discography streaming in <a href="${escapeHtml(artist.listeningRoomUrl)}">RaggieSoft Engine Room</a>.</p></div>`;
 
   const bodyHtml = `
     <nav aria-label="Breadcrumb" style="margin-bottom: 1rem; font-size: 0.85rem;">
@@ -287,7 +287,7 @@ export function renderArtistDetailPage(slug, catalog) {
 
       <div class="btn-row">
         <a href="${escapeHtml(artist.listeningRoomUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          🎧 Listen to ${escapeHtml(artist.name)} in The Listening Room ↗
+          🎧 Listen to ${escapeHtml(artist.name)} in RaggieSoft Engine Room ↗
         </a>
         ${
           artist.slug === 'the-stardust-engine'
@@ -332,10 +332,10 @@ export function renderArtistDetailPage(slug, catalog) {
 
     <section class="section-block" aria-labelledby="discog-heading">
       <div class="section-header">
-        <span class="eyebrow">The Listening Room Handoff • CC BY-SA 4.0</span>
+        <span class="eyebrow">RaggieSoft Engine Room Handoff • CC BY-SA 4.0</span>
         <h2 id="discog-heading">3. Discography &amp; Free 128kbps MP3 Archives (${artistAlbums.length} Releases)</h2>
         <p style="margin: 0; color: var(--text-secondary);">
-          Select any release below to stream in <a href="${escapeHtml(artist.listeningRoomUrl)}">The Listening Room</a> or download the complete 128kbps MP3 ZIP archive under our <strong>CC BY-SA 4.0</strong> license.
+          Select any release below to stream in <a href="${escapeHtml(artist.listeningRoomUrl)}">RaggieSoft Engine Room</a> or download the complete 128kbps MP3 ZIP archive under our <strong>CC BY-SA 4.0</strong> license.
         </p>
       </div>
       <div class="grid-2">
@@ -1119,7 +1119,7 @@ export function renderIsrcExplainerPage(masterCatalog) {
           🔍 Open Full DSP Chain-of-Custody &amp; ISRC Ledger (${flatTracks.length} Tracks) →
         </a>
         <a href="https://music.raggiesoft.com" class="btn" target="_blank" rel="noopener noreferrer">
-          🎧 Stream Catalog in The Listening Room ↗
+          🎧 Stream Catalog in RaggieSoft Engine Room ↗
         </a>
         <a href="/studio-engineering" class="btn">
           🎛️ Studio Engineering &amp; Harper Pipeline →
@@ -1131,7 +1131,7 @@ export function renderIsrcExplainerPage(masterCatalog) {
     <section id="isrc-decoder-section" class="section-block" aria-labelledby="decoder-heading">
       <div class="callout-box card-accent-amber" style="border-width: 2px; padding: 1.5rem;">
         <div class="section-header" style="margin-bottom: 1rem;">
-          <span class="eyebrow">Interactive Inspector • Supports ?code= Deep Links from The Listening Room</span>
+          <span class="eyebrow">Interactive Inspector • Supports ?code= Deep Links from RaggieSoft Engine Room</span>
           <h2 id="decoder-heading" style="margin-bottom: 0.35rem;">Interactive ISRC &amp; <code>ERR</code> Catalog Number Decoder</h2>
           <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
             Paste or click any Engine Room Records <strong>ISRC</strong> (first-party <code>QTAHP26xxxxx</code> or legacy distributor-assigned <code>QZW...</code> / <code>QZR...</code> / <code>QTA7V...</code> / <code>QTAEZ...</code>) or <strong><code>ERR</code> Catalog Number</strong> (<code>ERR-001-2015-101</code>) to inspect its ISO 3901:2019 segments, catalog anatomy, and verified chain-of-custody record across all ${flatTracks.length} tracks.
@@ -1446,7 +1446,7 @@ export function renderTermsPage() {
         <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> October 26, 2026
       </p>
       <p class="lead">
-        Governing <strong>Engine Room Records</strong> (<code>engineroom.raggiesoft.com</code>), <a href="https://music.raggiesoft.com">The Listening Room</a> (<code>music.raggiesoft.com</code>), and all <code>*.raggiesoft.com</code> properties operated by <strong>Michael P. Ragsdale</strong>.
+        Governing <strong>Engine Room Records</strong> (<code>engineroom.raggiesoft.com</code>), <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> (<code>music.raggiesoft.com</code>), and all <code>*.raggiesoft.com</code> properties operated by <strong>Michael P. Ragsdale</strong>.
       </p>
     </section>
 
@@ -1518,7 +1518,7 @@ export function renderTermsPage() {
           <div>
             <h3>Zero Consumer Subscriptions &amp; Fourthwall Storefront</h3>
             <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
-              All <code>*.raggiesoft.com</code> web properties and <a href="https://music.raggiesoft.com">The Listening Room</a> are provided <strong>100% free of charge ($0.00)</strong> with zero paid user accounts or subscriptions. All merchandise and digital album purchases on <code>store.raggiesoft.com</code> are processed by <strong>Fourthwall Inc.</strong> as the independent legal <strong>Merchant of Record</strong> under Fourthwall&rsquo;s Terms and Refund Policy. Custom B2B commercial sync licenses are executed solely via written agreement.
+              All <code>*.raggiesoft.com</code> web properties and <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> are provided <strong>100% free of charge ($0.00)</strong> with zero paid user accounts or subscriptions. All merchandise and digital album purchases on <code>store.raggiesoft.com</code> are processed by <strong>Fourthwall Inc.</strong> as the independent legal <strong>Merchant of Record</strong> under Fourthwall&rsquo;s Terms and Refund Policy. Custom B2B commercial sync licenses are executed solely via written agreement.
             </p>
           </div>
         </article>
@@ -1591,7 +1591,7 @@ export function renderPrivacyPage() {
         <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> October 26, 2026
       </p>
       <p class="lead">
-        Effective across <strong>Engine Room Records</strong> (<strong>engineroom.raggiesoft.com</strong>), <a href="https://music.raggiesoft.com">The Listening Room</a> (<strong>music.raggiesoft.com</strong>), and all <strong>*.raggiesoft.com</strong> properties operated by <strong>Michael P. Ragsdale</strong>.
+        Effective across <strong>Engine Room Records</strong> (<strong>engineroom.raggiesoft.com</strong>), <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> (<strong>music.raggiesoft.com</strong>), and all <strong>*.raggiesoft.com</strong> properties operated by <strong>Michael P. Ragsdale</strong>.
       </p>
     </section>
 
