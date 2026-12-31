@@ -227,7 +227,7 @@ export const ARTIST_LORE_PROFILES = {
       {
         name: 'Julian Croft ("Leo")',
         role: 'Lead Vocals, Lyricist & Primary Composer',
-        notes: 'Wheelchair user who escaped domestic abuse on a cross-country Greyhound bus journey documented in Static & Silence.'
+        notes: 'Wheelchair user who escaped domestic abuse on a cross-country Pathfinder bus journey documented in Static & Silence.'
       },
       {
         name: 'Maya Sterling ("Olivia")',
