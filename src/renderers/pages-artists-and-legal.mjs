@@ -643,10 +643,13 @@ export function renderDspVerificationPage(masterCatalog, preselectedArtistSlug =
         ]
           .filter(Boolean)
           .join(' ');
+        const relDateDisplay = rel.releaseDate || String(new Date().getFullYear());
+        const relYearMatch = String(relDateDisplay).match(/^(\d{4})/);
+        const relPAndCYear = relYearMatch ? relYearMatch[1] : String(new Date().getFullYear());
         return `<tr>
-          <td><strong>${escapeHtml(rel.albumTitle)}</strong><div style="font-size: 0.75rem; color: var(--text-secondary);">${rel.trackCount} Tracks • Released ${escapeHtml(rel.releaseDate || '2026')}</div></td>
+          <td><strong>${escapeHtml(rel.albumTitle)}</strong><div style="font-size: 0.75rem; color: var(--text-secondary);">${rel.trackCount} Tracks • Released ${escapeHtml(relDateDisplay)}</div></td>
           <td><code>${escapeHtml(rel.upc)}</code></td>
-          <td style="font-size: 0.78rem; color: var(--text-secondary);">Songwriter: <strong>Michael P. Ragsdale</strong><br>&copy; &amp; &#8471; 2026 Engine Room Records</td>
+          <td style="font-size: 0.78rem; color: var(--text-secondary);">Songwriter: <strong>Michael P. Ragsdale</strong><br>&copy; &amp; &#8471; ${escapeHtml(relPAndCYear)} Engine Room Records</td>
           <td class="no-print" style="display: flex; gap: 0.3rem; flex-wrap: wrap;">${storeBtns}</td>
         </tr>`;
       })

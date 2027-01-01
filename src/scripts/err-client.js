@@ -363,11 +363,15 @@
         );
       }
 
+      var itemRelDate = item.releaseDate || String(new Date().getFullYear());
+      var itemYrMatch = String(itemRelDate).match(/^(\d{4})/);
+      var itemPAndCYr = itemYrMatch ? itemYrMatch[1] : String(new Date().getFullYear());
+
       var trNode = createDomNode('tr', null, [
         createDomNode('td', null, [
           createDomNode('strong', null, [item.albumTitle]),
           createDomNode('div', { style: 'font-size: 0.75rem; color: var(--text-secondary);' }, [
-            String(item.trackCount) + ' Tracks • Released ' + (item.releaseDate || '2026')
+            String(item.trackCount) + ' Tracks • Released ' + itemRelDate
           ])
         ]),
         createDomNode('td', null, [createDomNode('code', null, [item.upc])]),
@@ -375,7 +379,7 @@
           'Songwriter: ',
           createDomNode('strong', null, [LEGAL_CLAIMANT_NAME]),
           createDomNode('br', null, []),
-          '© & ℗ 2026 Engine Room Records'
+          '© & ℗ ' + itemPAndCYr + ' Engine Room Records'
         ]),
         createDomNode('td', { className: 'no-print', style: 'display: flex; gap: 0.3rem; flex-wrap: wrap;' }, storeLinks)
       ]);
