@@ -183,7 +183,7 @@ export function renderHomePage(catalog) {
         <span class="eyebrow">Core Pillar 01 • Roster &amp; Genre Directory</span>
         <h2 id="pillar-1-heading">1. What Kind of Music Do I Make? (The 7 Projects)</h2>
         <p style="margin: 0; color: var(--text-secondary);">
-          Rather than forcing every genre under a single artist name, each musical style and narrative universe has its own dedicated band project. Select any project below to stream full tracks in High Quality, read synchronized lyrics, or download free <strong>CC BY-SA 4.0 MP3 archives</strong> in <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a>.
+          Rather than forcing every genre under a single artist name, each musical style and narrative universe has its own dedicated band project. Select any project below to stream full tracks in 128 kbps MP3, read synchronized lyrics, or download free <strong>CC BY-SA 4.0 128 kbps MP3 Community Archives</strong> in <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> (with optional 320 kbps / Apple Lossless Collector Studio Masters &amp; Story Cinema&trade; unlocks).
         </p>
       </div>
       <div class="grid-2">
@@ -260,7 +260,7 @@ export function renderHomePage(catalog) {
             </p>
             <ul style="font-size: 0.88rem; color: var(--text-secondary); padding-left: 1.2rem;">
               <li><strong>Owner &amp; Executive Producer:</strong> Michael P. Ragsdale</li>
-              <li><strong>Consumer Free Streaming &amp; Downloads:</strong> High-Quality &amp; Data-Saver MP3 streaming and album ZIPs licensed under <strong>CC BY-SA 4.0</strong> on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a>.</li>
+              <li><strong>Community Free Streaming &amp; Downloads:</strong> 128 kbps MP3 Community Edition streaming, synchronized lyrics, and <code>*-free-archive.zip</code> downloads licensed openly under <strong>CC BY-SA 4.0</strong> on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a> (alongside All Rights Reserved 320 kbps / Lossless Collector Studio Masters &amp; Story Cinema&trade;).</li>
               <li><strong>Commercial Sync Clearance:</strong> Direct B2B synchronization licensing via <a href="/commercial-licensing">/commercial-licensing</a>.</li>
             </ul>
           </div>
@@ -363,7 +363,7 @@ export function renderStudioEngineeringPage() {
         <article class="card card-accent-violet">
           <h3>Stage 4: Synchronized Lyrics &amp; Open-Culture Mastering</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            Once a master recording passes human quality review, <strong>Google Gemini</strong> listens directly to the finished song alongside the studio lyric sheet to align line-by-line synchronized lyrics. Our studio mastering suite then presses High-Quality and Data-Saver MP3 streams and free <strong>CC BY-SA 4.0 album downloads</strong> (including full lyrics, liner notes, and studio style sheets so fellow creators can see how every song was crafted), while preserving high-resolution WAV and FLAC masters in the studio archive.
+            Once a master recording passes human quality review, <strong>Google Gemini</strong> listens directly to the finished song alongside the studio lyric sheet to align line-by-line synchronized lyrics. Our studio mastering suite then presses free <strong>CC BY-SA 4.0 128 kbps MP3 Community Editions</strong> (including full lyrics, liner notes, and studio style sheets so fellow creators can see how every song was crafted), alongside <strong>All Rights Reserved Collector Studio Masters</strong> in 320 kbps MP3, Apple Lossless, Lossless FLAC, and Broadcast Wave WAV.
           </p>
         </article>
       </div>

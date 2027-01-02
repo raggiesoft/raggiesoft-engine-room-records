@@ -222,7 +222,7 @@ export function renderDocumentShell({
           name: 'Engine Room Records',
           url: 'https://engineroom.raggiesoft.com',
           logo: 'https://assets.raggiesoft.com/engine-room-records/images/logos/engine-room-records-logo.png',
-          description: 'Independent open-culture record label and audio engineering archive founded by Michael P. Ragsdale (US ISRC Prefix: QTAHP). All master recordings released under CC BY-SA 4.0.',
+          description: 'Independent record label and audio engineering archive founded by Michael P. Ragsdale (US ISRC Prefix: QTAHP), releasing free 128 kbps MP3 Community Editions under CC BY-SA 4.0 alongside lossless Collector Studio Masters and Story Cinema presentations.',
           founder: {
             '@type': 'Person',
             '@id': 'https://michaelpragsdale.com/#michael-ragsdale',
@@ -433,9 +433,10 @@ export function renderDocumentShell({
             return Number.isFinite(nyYr) && nyYr > 2026 ? `2026&ndash;${nyYr}` : '2026';
           })()}</span> Michael P. Ragsdale / Engine Room Records. Source code licensed under the
           <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
-          Creative narrative &amp; 128kbps web audio archives licensed under
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
-          (alongside applicable DSP consumer streaming licenses or direct commercial synchronization clearances via
+          Creative narrative, song lyrics &amp; 128 kbps MP3 Community Archives licensed under
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;
+          320 kbps / Lossless Studio Masters &amp; Story Cinema&trade; All Rights Reserved
+          (Personal Collector / DSP streaming, or direct commercial synchronization clearances via
           <a href="/commercial-licensing">Commercial Licensing</a>) •
           <a href="/terms">Terms &amp; Licensing</a> •
           <a href="/privacy">Privacy Policy</a> •

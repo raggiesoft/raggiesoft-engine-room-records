@@ -103,7 +103,7 @@ export function renderArtistsIndexPage(catalog) {
       <span class="eyebrow">Engine Room Records • Roster Directory (ERR-001 – ERR-007)</span>
       <h1 id="roster-heading">Official Artist Roster &amp; Band Lore Directory</h1>
       <p class="lead">
-        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> for High-Quality full-track streaming, synchronized lyrics, and free <strong>CC BY-SA 4.0 MP3 downloads</strong>, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
+        Explore all seven musical projects produced under <strong>Engine Room Records</strong>. Every project links directly to <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> for free <strong>128 kbps MP3 streaming &amp; CC BY-SA 4.0 Community Edition downloads</strong>, synchronized lyrics, and optional 320 kbps / Apple Lossless Collector Studio Masters &amp; Story Cinema&trade; presentations, alongside companion novels on <a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a>.
       </p>
     </section>
 
@@ -480,22 +480,22 @@ export function renderCommercialLicensingPage() {
 
     <section class="section-block" aria-labelledby="tiers-heading">
       <div class="section-header">
-        <span class="eyebrow">Dual-Track Licensing Model</span>
-        <h2 id="tiers-heading">Consumer CC BY-SA 4.0 vs. Commercial B2B Sync Clearance</h2>
+        <span class="eyebrow">Two-Tier &ldquo;Ghosts&rdquo; Licensing Model</span>
+        <h2 id="tiers-heading">128 kbps MP3 Community CC BY-SA 4.0 vs. Collector Masters &amp; B2B Sync</h2>
       </div>
       <div class="grid-2">
         <article class="card card-accent-emerald">
-          <span class="badge" style="margin-bottom: 0.5rem;">Free / Open Culture Tier</span>
-          <h3>Creative Commons BY-SA 4.0 (Free Streaming &amp; Web Archives)</h3>
+          <span class="badge" style="margin-bottom: 0.5rem;">Free Community Tier • CC BY-SA 4.0</span>
+          <h3>128 kbps MP3 Community Editions, Lyrics &amp; Studio Prompts</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            Every playable track (in High Quality and Data Saver MP3) and MP3 album ZIP archive hosted on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a> is freely downloadable and shareable under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a> license with proper attribution to <strong>Michael P. Ragsdale / Engine Room Records</strong>.
+            Inspired by Nine Inch Nails&rsquo; <em>Ghosts I&ndash;IV</em>, every playable <strong>128 kbps MP3</strong> stream, <code>*-free-archive.zip</code> album bundle, human-authored lyric sheet, and <code>/suno-prompts/</code> recreation sheet hosted on <a href="https://music.raggiesoft.com">music.raggiesoft.com</a> is freely downloadable, shareable, and remixable under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> with attribution to <strong>Michael P. Ragsdale / Engine Room Records</strong>. (Higher-bitrate 320 kbps MP3, V0, OGG, Apple Lossless, FLAC, and WAV Collector Studio Masters and <strong>Story Cinema&trade;</strong> presentations are <strong>All Rights Reserved</strong> Personal-Use Collector Editions.)
           </p>
         </article>
         <article class="card card-accent-amber">
           <span class="badge" style="margin-bottom: 0.5rem;">Proprietary Commercial Sync Tier</span>
-          <h3>Direct B2B Synchronization &amp; Master Waiver</h3>
+          <h3>Direct B2B Synchronization &amp; Studio Master Waiver</h3>
           <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            For film, television, commercial video games, advertising, or proprietary broadcast productions that cannot comply with CC BY-SA 4.0's ShareAlike requirement—or that require uncompressed 24-bit WAV studio stems—Michael P. Ragsdale issues direct, non-exclusive commercial synchronization licenses via <a href="https://raggiesoft.com/raggiesoft-media/licensing/commercial">RaggieSoft Media Commercial Licensing</a>.
+            For film, television, commercial video games, advertising, or proprietary broadcast productions that cannot comply with CC BY-SA 4.0's ShareAlike requirement—or that require 320 kbps, Apple Lossless, FLAC, or uncompressed 24-bit WAV studio masters—Michael P. Ragsdale issues direct, non-exclusive commercial synchronization licenses via <a href="https://raggiesoft.com/raggiesoft-media/licensing/commercial">RaggieSoft Media Commercial Licensing</a>.
           </p>
         </article>
       </div>
@@ -1446,7 +1446,7 @@ export function renderTermsPage() {
       <span class="eyebrow">Legal &amp; Licensing Governance • Hybrid Open &amp; Commercial</span>
       <h1 id="terms-heading">Terms of Service &amp; Licensing</h1>
       <p style="font-family: monospace; font-size: 0.86rem; color: var(--accent-amber); margin: 0 0 0.5rem;">
-        <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> October 26, 2026
+        <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> January 2, 2027
       </p>
       <p class="lead">
         Governing <strong>Engine Room Records</strong> (<code>engineroom.raggiesoft.com</code>), <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> (<code>music.raggiesoft.com</code>), and all <code>*.raggiesoft.com</code> properties operated by <strong>Michael P. Ragsdale</strong>.
@@ -1488,10 +1488,10 @@ export function renderTermsPage() {
         </article>
         <article class="card card-accent-emerald">
           <div>
-            <span class="badge" style="margin-bottom: 0.45rem;">Creative Content • CC BY-SA 4.0 / DSP / Sync</span>
-            <h3>B. Music, Lyrics, Artwork &amp; Lore: CC BY-SA 4.0</h3>
+            <span class="badge" style="margin-bottom: 0.45rem;">Two-Tier Creative &amp; Audio License</span>
+            <h3>B. 128 kbps MP3 &amp; Lyrics (CC BY-SA 4.0) vs. Studio Masters (All Rights Reserved)</h3>
             <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
-              All creative writing, lyrics, liner notes, album artwork, fictional universes, and 128kbps web audio streams/archives hosted on our sites are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (with attribution to <strong>Michael P. Ragsdale / Engine Room Records</strong>), or governed by the applicable DSP consumer license when streamed on external platforms, or cleared via a written commercial synchronization license at <a href="/commercial-licensing">/commercial-licensing</a>.
+              Literary lore, human-authored lyrics, <code>/suno-prompts/</code> sheets, and <strong>128 kbps MP3 Community Edition</strong> streams/archives (<code>web-mp3/</code>) are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (crediting <strong>Michael P. Ragsdale / Engine Room Records</strong>). All higher-bitrate and lossless Collector Studio Masters (<strong>320 kbps MP3, V0, OGG, Apple Lossless, FLAC, WAV</strong>) and <strong>Story Cinema&trade;</strong> presentations are <strong>All Rights Reserved</strong> for personal collector listening (or cleared commercially at <a href="/commercial-licensing">/commercial-licensing</a>).
             </p>
           </div>
         </article>
@@ -1559,6 +1559,7 @@ export function renderTermsPage() {
       <div class="card" style="margin-top: 1rem; padding: 1.1rem;">
         <h3 style="font-size: 0.95rem; margin: 0 0 0.45rem;">Public Revision Ledger (Git-Tracked)</h3>
         <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.84rem; color: var(--text-secondary);">
+          <li><strong>January 2, 2027:</strong> Formalized the Two-Tier <em>Ghosts</em>-style audio &amp; Story Cinema&trade; licensing boundary: <strong>128 kbps MP3 Community Editions</strong>, lyrics, and <code>/suno-prompts/</code> remain open under <strong>CC BY-SA 4.0</strong>, while <strong>320 kbps, V0, OGG, Apple Lossless, FLAC, and WAV Collector Studio Masters</strong> and <strong>Story Cinema&trade;</strong> presentations are governed by an <strong>All Rights Reserved Personal-Use Collector License</strong>.</li>
           <li><strong>October 26, 2026:</strong> Added explicit natural-person operator disclosure (Michael P. Ragsdale vs. fictional in-universe LLCs), anti-hijacking prohibitions (Content ID, audio fingerprinting, PRO registration, and US ISRC Agency prefix <code>QTAHP</code> protection), zero consumer billing disclosure, explicit $0.00 personal liability cap, user indemnification, and hardcoded effective/revision dates.</li>
           <li><strong>March 29, 2026:</strong> Initial publication of the RaggieSoft &amp; Engine Room Records Hybrid Licensing Framework (MIT Code License + CC BY-SA 4.0 / DSP / Commercial Sync Content License).</li>
         </ul>
@@ -1568,7 +1569,7 @@ export function renderTermsPage() {
 
   return renderDocumentShell({
     title: 'Terms & Licensing | Engine Room Records',
-    description: 'Terms of Service and Hybrid Licensing for Engine Room Records (engineroom.raggiesoft.com), operated by Michael P. Ragsdale. Code: MIT; Music: CC BY-SA 4.0.',
+    description: 'Terms and Two-Tier Licensing for Engine Room Records: MIT code; 128 kbps MP3 & lyrics under CC BY-SA 4.0; Studio Masters & Story Cinema reserved.',
     canonicalPath: '/terms',
     bodyHtml
   });
@@ -1591,7 +1592,7 @@ export function renderPrivacyPage() {
       <span class="eyebrow">Legal &bull; Privacy-First Listening &amp; Archival Experience</span>
       <h1 id="privacy-heading">Privacy Policy</h1>
       <p style="font-family: monospace; font-size: 0.86rem; color: var(--accent-amber); margin: 0 0 0.5rem;">
-        <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> October 26, 2026
+        <strong>Effective Date:</strong> March 29, 2026 &bull; <strong>Last Updated:</strong> January 2, 2027
       </p>
       <p class="lead">
         Effective across <strong>Engine Room Records</strong> (<strong>engineroom.raggiesoft.com</strong>), <a href="https://music.raggiesoft.com">RaggieSoft Engine Room</a> (<strong>music.raggiesoft.com</strong>), and all <strong>*.raggiesoft.com</strong> properties operated by <strong>Michael P. Ragsdale</strong>.
